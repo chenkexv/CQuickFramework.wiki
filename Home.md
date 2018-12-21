@@ -501,7 +501,7 @@ class demoConsumer{
         CSession::del('user');
 
         //write立即写入文件,set写入缓存，save时候写入文件
-        CLog::write('error',$e->getMessage());
+        CLog::write('error',$e->getMessage(),"content2","content3"); //接受可变参数
         CLog::getInstance()->set("errorlog","errorInfo");
         CLog::getInstance()->set("errorlog1","errorInfo2");
         CLog::getInstance()->save();
