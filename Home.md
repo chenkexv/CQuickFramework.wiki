@@ -474,10 +474,22 @@ class demoConsumer{
 
 `
 
-
+        'USE_QUICKTEMPLATE' => 1,
+	'TEMPLATE'=>array(
+		'CQuickTemplate' => array(
+			'CONF_INFO'=>array(
+				 'template_dir' => APP_PATH.'/application/views/default',
+				 'compile_dir' => APP_PATH.'/__runtime/script',
+				 'cache_dir' => APP_PATH.'/__runtime/html',
+				 'left_delimiter' => '<{',
+			         'right_delimiter' => '}>',
+			)
+		),
+		
+	),
 `
 
-# CArraySort、CLog、CSession、CCookie、CValidate
+# CArraySort、CLog、CSession、CCookie、CValidate、CResponse
 
 `
 
@@ -505,5 +517,7 @@ class demoConsumer{
         CValidate::isComplexString(); //   数字字母特殊符号 /(?=.*[\\d]+)(?=.*[a-zA-Z]+)(?=.*[^a-zA-Z0-9]+)/
         CValidate::checkMustField(array("id"=>1,'name'=>"name"),array("id")); //检查第一个数组是否存在后面的key  
 
+
+        CResponse::sendHttpRequest("http://www.baidu.com",array("search"=>'test'),"GET",array("USER-AGENT":"test"),30);
         
 `
