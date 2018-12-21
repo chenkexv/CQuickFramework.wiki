@@ -232,9 +232,9 @@
 `
 位于APP_PATH/application/classes/test/test/test.php的类文件.
 可以采用方法2中,向加载器注册 application.classes.test.test.* 加载目录,也可以通过类名对其路径进行映射
-`
 
-<?php 
+`
+        
         class test_test_test{ 
             public function hello(){ 
             } 
@@ -243,6 +243,7 @@
 
 若不想使用默认加载器,可以关闭默认加载器,使用自定加载器,自定加载以插件形式存在.
 对于插件机制问题,请参考[插件]章节.
+
 `
 
         //注册路由前的钩子 
@@ -255,4 +256,254 @@
             } 
             return true; 
         }
+`
+
+# CHOOKS
+* HOOKS_ROUTE_START路由开始前触发
+* HOOKS_ROUTE_END路由结束后触发
+* HOOKS_ROUTE_ERROR找不到指定路由时触发
+* HOOKS_CONTROLLER_INIT控制器初始化完成后触发
+* HOOKS_ACTION_INIT执行方法完成后触发
+* HOOKS_EXECUTE_BEFORE执行DB操作前触发
+* HOOKS_EXECUTE_END执行DB操作后触发
+* HOOKS_EXECUTE_ERROR发生DB错误时触发
+* HOOKS_ERROR_HAPPEN系统发生错误时触发
+* HOOKS_EXCEPTION_HAPPEN系统发生异常时触发
+* HOOKS_SYSTEM_SHUTDOWN请求被卸载时触发
+* HOOKS_CACHE_SET设置缓存前触发
+* HOOKS_CACHE_GET获取缓存前触发
+* HOOKS_LOADER_START自动加载器初始化时触发
+* HOOKS_VIEW_GET获取视图前触发
+* HOOKS_VIEW_SHOW驱动呈现视图前触发
+* HOOKS_URL_CREATE创建URL前触发
+
+# CDiContainer
+通过配置文件自动注入
+CRequest、CResponse两个内建对象默认会被注入到CDiContainer容器
+
+`
+
+        'components' => array{ 
+            'CLog' => FRAME_PATH.'/components/CLog.php', 
+            'CLog' => 'CLog:::getInstance', 
+        }, 
+`
+
+手动注入
+
+`
+
+        CDiContainer::getInstance()->set('CLog',FRAME_PATH.'/components/CLog.php','otherParams'); 
+        CDiContainer::getInstance()->set('CLog','CLog:::getInstance'); 
+        $logObject = CLog::getInstance(); 
+        CDiContainer::getInstance()->set('CLog',$logObject); 
+
+        $this->di = CDiContainer::getInstance(); 
+        $exist = $this->di->has('CLog'); 
+        $this->di->get('CLog','CLog\'s Params');//第二个参数将传递给CLog构造函数 
+        $this->di->singleton('CLog','CLog\'s Params'); 
+        $this->di->del('CLog');    
+`
+
+# Exception
+* CException	异常基类,该类继承Exception,所有框架异常类均有此类派生.
+* CPluginException	调用CHooks::registerHook()向系统注册钩子时,错误的参数或者类型将引发此异常.
+* CacheException	连接Memcached失败时将引发此异常
+* CRedisException	连接Redis失败时将引发此异常.
+* CClassNotFoundException	无法找到对象时将引发此异常.
+* CDbException	DB操作做任何语法或者类型都将引发该异常.
+* CModelException	使用CModel类时可能引发此异常.
+* CRouteException	对系统路由对象进行操作可能引发此异常,由CMyFrame引发的该异常将转为致命错误报告.
+* CSessionCookieException	操作由框架提供的CSession对象时可能引发该异常.
+* CViewException	操作视图对象时可能引发该异常.
+* CShellException	执行进程守护时可能引发此异常.
+* CHttpException	发送HTTP请求时候可能引发此异常.
+* CMailException	处理邮件发送时可能引发此异常.
+* CQueueException	使用消息队列时可能引发此异常.
+
+# CWather
+
+`
+
+        //监视cli脚本 脚本死掉或不足数量时 重新启动
+        $watch = new CWatcher(APP_PATH.'/index.php','QueueConsumer/processMessage');
+        $watch->setRunNum(5);
+        $watch->setLogFile(APP_PATH.'/logs/userlog/'.date('Ym').'/runLog.log');
+        $watch->run();
+`
+
+# CRabbitMQ
+
+`
+    
+        //将消息提交到默认的Rabbit链接、testExchange交换机、route1路由器 
+        CRabbit::getInstance()->getExchange('testExchange')->publish('route1','messageContent'); 
+        CRabbit::getInstance('server2')->getExchange('testExchange')->publish('route2','messageContent');
+        
+        try{ 
+                //提取默认Rabbit链接、testExchange交换机、route1/queue1上的消息,需手动进行消费确定 
+                //交换机默认类型为direct 
+                CRabbit::getInstance()->getExchange('testExchange')->get('route1','queue1',false); 
+                CRabbit::getInstance()->getExchange('testExchange')->bind('route1','queue1')->get(); 
+                 
+                //获取(并创建一个其他类型的交换机) 
+                //AMQP_EX_TYPE_DIRECT 直连交换机 
+                //AMQP_EX_TYPE_FANOUT 扇形交换机 
+                //AMQP_EX_TYPE_TOPIC 没用过 
+                //AMQP_EX_TYPE_HEADER 没用过   
+                CRabbit::getInstance()->getExchange('testExchange',AMQP_EX_TYPE_FANOUT)->bind('route1','queue1')->get(); 
+                 
+                //阻塞型 等待回调 传入回调函数  
+                CRabbit::getInstance()->getExchange('testExchange')->bind('route1','queue1')->consume(function(){}); 
+                 
+                //确认消息已处理 
+                CRabbit::getInstance()->getExchange('testExchange')->bind('route1','queue1')->ack($AMQPEnvelope); 
+                CRabbit::getInstance()->getExchange('testExchange')->ack($AMQPEnvelope,'route1','queue1'); 
+             
+            }catch(CQueueException $e){ 
+             
+                //引发消息队列操作异常 
+             
+            }catch(AMQPQueueException $ae){ 
+             
+                //引发消息队列连接异常 
+            }
+`
+
+# CConsumer
+
+`
+
+class demoConsumer{ 
+         
+            //开始执行 
+              public function run(){ 
+             
+                  //获取一个消费对象 
+                  $consumer = new CConsumer(); 
+                  $consumer->setEmptySleepTime(1);    //设置队列空闲时沉睡时间1秒 
+                  $consumer->setMQId('main');        //设置链接的Rabbit对象为main 
+                  $consumer->setProcessMaxNum(100000);    //设置程序最大处理次数 超过次数 程序中止 传0则不限制 
+                  $consumer->setMemoryLimit('8048M');    //设置程序执行所能使用的最大内存 超过时程序中止 
+                  $consumer->setTimeLimit(0);        //设置程序执行的最大时间 超过时程序中止 
+                  $consumer->setLogName('consuerLog');    //设置日志名称 
+                  $consumer->setProducer('QuickDeviceExchange','appInstallRoute','getDeviceQueue');        //设置生产者的交换路由信息 
+                  $consumer->registerHeartbeatCallback($this,'heartbeat',60);        //注册心跳回调 空闲时每60秒或每次消息处理前触发心跳函数 
+                  $consumer->registerMessageCallback($this,'messageProcess');        //注册消息回调 
+                  $consumer->run();    //开始执行 执行后 程序将处于阻塞状态 有消息时候则会触发消息回调  
+              } 
+             
+              //心跳函数 用于检查或保持数据库连接、Redis链接等 
+              //当检查到数据库链接断掉时 可重连数据库 也可中止脚本 等待守护进程将之重启 
+              public function heartbeat(){ 
+                    //检查MySQl 
+                    try{ 
+                     
+                            CDatabase::getInsatnce()->select(); 
+                     
+                  }catch(CDbException $e){ 
+                          if(false !== stripos($e->getMessage(),'gone away')){ 
+                               
+                              //处理方法1.MySQL链接已断开 可增加MySQL的wait_time配置 
+                               
+                              //处理方法2.杀死自己 等待重启 
+                              exit(); 
+                               
+                              //处理方法3.销毁此链接 等待下次DB操作时重新创建 
+                              CDatabase::getInsatnce()->detory(); 
+                          } 
+                  } 
+              } 
+               
+              //当有消息时 此函数会被执行 
+              public function messageProcess($message){ 
+                   
+                      //消息内容 
+                      $messageContent = $message->getBody(); 
+                       
+                      //处理消息 
+                       
+                      //发现处理确认 
+                      $message->ack(); 
+              } 
+        }
+`
+
+# 杂项
+
+`
+
+        //AES加密 
+        $encodeString = CEncrypt::AesDecode('string',$key); 
+        $decodeString = CEncrypt::AesDecode($encodeString,$key);
+
+        //邮件
+        $smtp = new CSmtp('smtp.exmail.qq.com',25,'noreply@xx.com','xxxxxxxx'); 
+        $smtp->send('hendiwuhuan@qq.com',,'标题','内容' , "其他邮件头" , "HTML");
+
+        //分页方法
+        $pageObject = new CPagination('总页码','20'); 
+        $pageObject->setRoute(array('c'=>'base','a'=>'list','type'=>'params')); 
+        $pagestr = $pageObject->fpage(array(3,4,5,6,7)); 
+        $this->assign('page',$pagestr);
+
+        //执行类
+        CApplication::setTimeLimit(0); 
+        CApplication::setTimeLimit(30);    //最大执行30秒 
+        CApplication::setMemoryLimit('1024M'); //最大可用内存1024M 
+        CApplication::setBootParams(array('DB'=>array()));     //设置启动参数 
+        CApplication::runBash('ls /data');
+`
+
+# CMonitor
+
+`
+
+        CMonitor::getCPU();        //返回cpu时间、us、id等 
+        CMonitor::getMemory();        //返回内存状态 
+        CMonitor::getSwap();        //返回swap虚拟内存状态 
+        CMonitor::getNetworkStat();        //返回网卡接收数据包状态 
+        CMonitor::getDisk();        //返回磁盘信息 
+        CMonitor::getProcess();        //返回进程信息 
+        CMonitor::getLoadAverage();        //返回系统负载 
+        CMonitor::getNetConnection();        //返回网络链接状态
+`
+
+# CTemplate
+框架使用C代码实现了一个视图模板，此模板兼容smarty常用的大部分语法。
+
+`
+
+
+`
+
+# CArraySort、CLog、CSession、CCookie、CValidate
+
+`
+
+        CArraySort::sortArrayAsc(array $array,string $sortKey);
+        CArraySort::sortArrayDesc(array $array,string $sortKey);
+
+        CSession::get('user');
+        CSession::set('user',$user);
+        CSession::del('user');
+
+        //write立即写入文件,set写入缓存，save时候写入文件
+        CLog::write('error',$e->getMessage());
+        CLog::getInstance()->set("errorlog","errorInfo");
+        CLog::getInstance()->set("errorlog1","errorInfo2");
+        CLog::getInstance()->save();
+        CLog::parse("errorlog1"); //将日志文件 解析成php数组
+
+        CValidate::isPhone('13700000000');
+        CValidate::isEmail('xx@m.com');
+        CValidate::isBetween('username',3,6); //判断字符串长度
+        CValidate::isIDCard('510800xxxxxxx');//是否为公民合法身份证
+        CValidate::isNumber(5);
+        CValidate::isUrl('http://xxx.com');
+        CValidate::isSimpleString();  //   数字字母和下划线/^[A-Za-z]{1}([A-Za-z0-9]|[_])+$/
+        CValidate::isComplexString(); //   数字字母特殊符号 /(?=.*[\\d]+)(?=.*[a-zA-Z]+)(?=.*[^a-zA-Z0-9]+)/
+        CValidate::checkMustField(array("id"=>1,'name'=>"name"),array("id")); //检查第一个数组是否存在后面的key  
+
+        
 `
