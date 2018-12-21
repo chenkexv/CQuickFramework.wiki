@@ -186,3 +186,73 @@
         $dataObject = $runObject->execute(); 
         $data = $dataObject->fetch(); 
 `
+
+# CRoute
+`
+
+       'LIST' => array( 
+             'product/<pid:\\d+>.html' => 'base@welcome',
+             'thread-<fid:\\d+>-<tid:\\d+>.html' => 'base@welcome', 
+             '<username:\\w+>' => 'base@welcome', 
+             'welcome.xhtml' => 'base@welcome', 
+       ),
+`
+
+# CReateUrl
+`
+
+        CRequest::createUrl(array('c'=>'base','a'=>'welcome','fid'=>1,'tid'=>123,'other'=>'testeste'));
+        <{url c=base a=welcome}> 
+`
+
+# CRedis
+`
+
+        CRedis::getInstance("redis2")->set('test',array('test'),30); 
+        CRedis::getInstance()->rpush('test','test'); 
+        CRedis::getInstance()->lpush('test','test');
+`
+
+# CLoader
+* 默认加载器不需要做任何配置,开发者可以直接在项目尝试new任何一个类,加载器会自动进行搜寻和加载.
+* 可以对加载器进行配置,以便其更快的完成类目搜寻.
+* 可以完全关闭默认加载器,使用自定义加载器.
+`
+
+        CLoader::registerClassMap(array('test'=>APP_PATH.'/otherClassDir/test.php','test1'=>APP_PATH.'/otherClassDir/test1.php')); 
+        CLoader::registerClassMap('test',APP_PATH.'/otherClassDir/test.php');   
+`
+通过配置文件设置自动装载的目录
+`
+
+        'IMPORT'=>array( 
+             'application.otherClassDir.*', 
+             'application.classes.childDir.*', 
+        ),
+`
+位于APP_PATH/application/classes/test/test/test.php的类文件.
+可以采用方法2中,向加载器注册 application.classes.test.test.* 加载目录,也可以通过类名对其路径进行映射
+`
+
+<?php 
+        class test_test_test{ 
+            public function hello(){ 
+            } 
+        }
+`
+
+若不想使用默认加载器,可以关闭默认加载器,使用自定加载器,自定加载以插件形式存在.
+对于插件机制问题,请参考[插件]章节.
+`
+
+        //注册路由前的钩子 
+        CHooks::registerHook(HOOKS_LOADER_START,'autoload',$this);
+
+        //发生自动加载前,该方法将会被框架调用 
+        public function autoload($className){ 
+            if($className == 'test'){ 
+                CLoader::importFile(APP_PATH.'/myAutoloadDir/test.php'); 
+            } 
+            return true; 
+        }
+`
