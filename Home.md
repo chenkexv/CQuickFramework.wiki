@@ -505,7 +505,7 @@ class demoConsumer{
         CLog::getInstance()->set("errorlog","errorInfo");
         CLog::getInstance()->set("errorlog1","errorInfo2");
         CLog::getInstance()->save();
-        CLog::parse("errorlog1"); //将日志文件 解析成php数组
+        CLog::parse("/logs/userlog/errorlog1.log"); //将日志文件 解析成php数组
 
         CValidate::isPhone('13700000000');
         CValidate::isEmail('xx@m.com');
