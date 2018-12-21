@@ -126,7 +126,7 @@
                 CDatabase::getInstance()->rollback(); 
         }    
 `
-# CRedis
+# CResult
 `
         
         $indUserObject = CDatabase::getInstance()->select()->from('users')->execute();
