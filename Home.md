@@ -375,7 +375,6 @@ CRequest、CResponse两个内建对象默认会被注入到CDiContainer容器
 `
 
 class demoConsumer{ 
-         
             //开始执行 
               public function run(){ 
              
