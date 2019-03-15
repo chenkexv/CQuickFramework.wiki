@@ -522,13 +522,13 @@ class demoConsumer{
         
 `
 
-# CGuardContrlloer
+# CGuardController
 此控制依照/application/configs/watch.php配置文件 进行守护检测,当发现telnet不同、或进程意外结束后,重启此进程.
 此控制器可crontab定时运行 php index.php CGuardController/run
 
 `
 
-return array(
+    return array(
 
 	'telnet' => array( 
 		'redis' => array('start'=>'/usr/redis/redis-server /etc/redis.conf','host'=>'10.10.26.248','port'=>6379,'sendMail'=>true,'interval'=>5),
@@ -554,6 +554,6 @@ return array(
 		'delay' => 300,
 		'title' => '运维异常告警',
 	),
-);
+    );
 `
 
