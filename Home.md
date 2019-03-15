@@ -373,7 +373,7 @@ CRequest、CResponse两个内建对象默认会被注入到CDiContainer容器
 # CConsumer
 
 `
-class demoConsumer{ 
+    class demoConsumer{ 
 
             //开始执行 
               public function run(){ 
@@ -530,30 +530,30 @@ class demoConsumer{
 
     return array(
 
-	'telnet' => array( 
-		'redis' => array('start'=>'/usr/redis/redis-server /etc/redis.conf','host'=>'10.10.26.248','port'=>6379,'sendMail'=>true,'interval'=>5),
-		'php' => array('start'=>'service php-fpm restart','host'=>'10.10.26.248','port'=>9000,'sendMail'=>true,'interval'=>5),
-		'mysql' => array('start'=>'','host'=>'10.10.26.248','port'=>3305,'sendMail'=>true,'interval'=>5),
+	    'telnet' => array( 
+		    'redis' => array('start'=>'/usr/redis/redis-server /etc/redis.conf','host'=>'10.10.26.248','port'=>6379,'sendMail'=>true,'interval'=>5),
+		    'php' => array('start'=>'service php-fpm restart','host'=>'10.10.26.248','port'=>9000,'sendMail'=>true,'interval'=>5),
+		    'mysql' => array('start'=>'','host'=>'10.10.26.248','port'=>3305,'sendMail'=>true,'interval'=>5),
 	),
 
-	'http' => array(
-		'website' => array('host' => 'https://www.baidu.com','method'=>'GET','params' => '','timeout' => 3,'sendMail' => true),
-	),
+	    'http' => array(
+		    'website' => array('host' => 'https://www.baidu.com','method'=>'GET','params' => '','timeout' => 3,'sendMail' => true),
+	    ),
 	
-	'process' => array(
-		'Crontab' => array('host'=>'/data/test.php','params'=>'base/test','num'=>1,'logs'=>'/data/watch.log'),
-	),
+	    'process' => array(
+		    'Crontab' => array('host'=>'/data/test.php','params'=>'base/test','num'=>1,'logs'=>'/data/watch.log'),
+	    ),
 	
-	'notify' => array(
-		'to'=>array('xxx@xxx.com'),
-		'from'=>'xxx@xxx.com',
-		'host'=>'mail.xxx.com',
-		'port'=>465,
-		'user'=>'xxx',
-		'pass'=>'xxx',
-		'delay' => 300,
-		'title' => '运维异常告警',
-	),
+	    'notify' => array(
+		    'to'=>array('xxx@xxx.com'),
+		    'from'=>'xxx@xxx.com',
+		    'host'=>'mail.xxx.com',
+		    'port'=>465,
+		    'user'=>'xxx',
+		    'pass'=>'xxx',
+		    'delay' => 300,
+		    'title' => '运维异常告警',
+	    ),
     );
 `
 
