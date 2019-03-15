@@ -373,6 +373,7 @@ CRequest、CResponse两个内建对象默认会被注入到CDiContainer容器
 # CConsumer
 
 `
+
     class demoConsumer{ 
 
             //开始执行 
@@ -534,7 +535,7 @@ CRequest、CResponse两个内建对象默认会被注入到CDiContainer容器
 		    'redis' => array('start'=>'/usr/redis/redis-server /etc/redis.conf','host'=>'10.10.26.248','port'=>6379,'sendMail'=>true,'interval'=>5),
 		    'php' => array('start'=>'service php-fpm restart','host'=>'10.10.26.248','port'=>9000,'sendMail'=>true,'interval'=>5),
 		    'mysql' => array('start'=>'','host'=>'10.10.26.248','port'=>3305,'sendMail'=>true,'interval'=>5),
-	),
+	    ),
 
 	    'http' => array(
 		    'website' => array('host' => 'https://www.baidu.com','method'=>'GET','params' => '','timeout' => 3,'sendMail' => true),
