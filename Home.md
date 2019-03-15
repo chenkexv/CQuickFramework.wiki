@@ -521,3 +521,36 @@ class demoConsumer{
         CResponse::sendHttpRequest("http://www.baidu.com",array("search"=>'test'),"GET",array("USER-AGENT":"test"),30);
         
 `
+
+# CGuardContrlloer
+此控制依照/application/configs/watch.php配置文件 进行守护检测,当发现telnet不同、或进程意外结束后,重启此进程.
+
+`
+return array(
+
+	'telnet' => array( 
+		'redis' => array('start'=>'/usr/redis/redis-server /etc/redis.conf','host'=>'10.10.26.248','port'=>6379,'sendMail'=>true,'interval'=>5),
+		'php' => array('start'=>'service php-fpm restart','host'=>'10.10.26.248','port'=>9000,'sendMail'=>true,'interval'=>5),
+		'mysql' => array('start'=>'','host'=>'10.10.26.248','port'=>3305,'sendMail'=>true,'interval'=>5),
+	),
+
+	'http' => array(
+		'website' => array('host' => 'https://www.baidu.com','method'=>'GET','params' => '','timeout' => 3,'sendMail' => true),
+	),
+	
+	'process' => array(
+		'Crontab' => array('host'=>'/data/test.php','params'=>'base/test','num'=>1,'logs'=>'/data/watch.log'),
+	),
+	
+	'notify' => array(
+		'to'=>array('xxx@xxx.com'),
+		'from'=>'xxx@xxx.com',
+		'host'=>'mail.xxx.com',
+		'port'=>465,
+		'user'=>'xxx',
+		'pass'=>'xxx',
+		'delay' => 300,
+		'title' => '运维异常告警',
+	),
+);
+`
