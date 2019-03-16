@@ -450,7 +450,7 @@ RabbitConfig示例
 
         //邮件
         $smtp = new CSmtp('smtp.exmail.qq.com',25,'noreply@xx.com','xxxxxxxx'); 
-        $smtp->send('hendiwuhuan@qq.com',,'标题','内容' , "其他邮件头" , "HTML");
+        $smtp->send('xxx@qq.com',,'标题','内容' , "其他邮件头" , "HTML");
 
         //分页方法
         $pageObject = new CPagination('总页码','20'); 
