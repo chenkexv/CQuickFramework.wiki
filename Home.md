@@ -334,6 +334,16 @@ CRequest、CResponse两个内建对象默认会被注入到CDiContainer容器
 
 # CRabbitMQ
 
+RabbitConfig示例
+
+`
+    'RABBITMQ'  => array(
+		'main' => array(
+			'connection' => array('host' => '127.0.0.1','port' => '5672','login' => 'user','password' => 'password','vhost'=>'/','consolePort'=>15672),
+		)
+     ),
+`
+
 `
     
         //将消息提交到默认的Rabbit链接、testExchange交换机、route1路由器 
