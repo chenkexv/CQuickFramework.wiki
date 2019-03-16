@@ -526,6 +526,7 @@ CRequest、CResponse两个内建对象默认会被注入到CDiContainer容器
 # CGuardController
 此控制依照/application/configs/watch.php配置文件 进行守护检测,当发现telnet不同、或进程意外结束后,重启此进程.
 此控制器可crontab定时运行 php index.php CGuardController/run
+注意,在crontab中运行的脚本 没有加载PATH变量,可执行文件 需使用绝对目录  如 /usr/bin/php  /etc/init.d/php-fpm restart
 
 `
 
@@ -533,7 +534,7 @@ CRequest、CResponse两个内建对象默认会被注入到CDiContainer容器
 
 	    'telnet' => array( 
 		    'redis' => array('start'=>'/usr/redis/redis-server /etc/redis.conf','host'=>'10.10.26.248','port'=>6379,'sendMail'=>true,'interval'=>5),
-		    'php' => array('start'=>'service php-fpm restart','host'=>'10.10.26.248','port'=>9000,'sendMail'=>true,'interval'=>5),
+		    'php' => array('start'=>'/etc/init.d/php-fpm restart','host'=>'10.10.26.248','port'=>9000,'sendMail'=>true,'interval'=>5),
 		    'mysql' => array('start'=>'','host'=>'10.10.26.248','port'=>3305,'sendMail'=>true,'interval'=>5),
 	    ),
 
