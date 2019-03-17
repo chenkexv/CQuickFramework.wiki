@@ -380,6 +380,38 @@ RabbitConfig示例
             }
 `
 
+# CRabbitHelper
+此类用于获取消息队列各类运行信息,如消费速度、生成速度、处理失败速度,便于监控或发现队列异常.
+`
+
+                $s = CRabbitHelper::getInstance();
+                $r1 = $s->getNodes();
+                $r2 = $s->getNodeInfo('rabbit@127-0-0-1');
+                $r3 = $s->getNodeMemoryUsedRate('rabbit@127-0-0-1');
+                $r4 = $s->getNodeFdUsedRate('rabbit@127-0-0-1');
+                $r5 = $s->getNodeSocketUsedRate('rabbit@127-0-0-1');
+                $r6 = $s->getNodeErlangProcessUsedRate('rabbit@127-0-0-1');
+                $r7 = $s->getQueues();
+                $r8 = $s->getQueueInfo('mainQueue');
+                $r9 = $s->getQueueGetRate('mainQueue');
+                $r10 = $s->getQueuePublishRate('mainQueue');
+                $r11 = $s->getQueueDeliverGetRate('mainQueue');
+                $r12 = $s->getQueueUnAckRate('mainQueue');
+                $r13 = $s->getQueueUnAckNum('mainQueue');
+                $r14 = $s->getQueueIdleSince('mainQueue');
+                $r15 = $s->getQueueState('mainQueue');
+                $r16 = $s->getQueueConsumerNum('mainQueue');
+                $r17 = $s->getOverview();
+                $r18 = $s->getQueueAckRate('mainQueue');
+                $r19 = $s->getAckRate();
+                $r20 = $s->getGetRate();
+                $r21 = $s->getPublishRate();
+                $r22 = $s->getDeliverGetRate();
+                $r23 = $s->getUnAckRate();
+                $r24 = $s->getUnAckNum();
+
+`
+
 # CConsumer
 
 `
