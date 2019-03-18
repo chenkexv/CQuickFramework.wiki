@@ -362,11 +362,13 @@ CRequest、CResponse两个内建对象默认会被注入到CDiContainer容器
 RabbitConfig示例
 
 `
+
     'RABBITMQ'  => array(
-		'main' => array(
-			'connection' => array('host' => '127.0.0.1','port' => '5672','login' => 'user','password' => 'password','vhost'=>'/','consolePort'=>15672),
-		)
-     ),
+        'main' => array(
+                'connection' => array('host' => '127.0.0.1','port' => '5672','login' => 'user','password' => 'password','vhost'=>'/','consolePort'=>15672),
+        )
+    )
+
 `
 
 `
