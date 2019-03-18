@@ -200,13 +200,16 @@
 
 # CReateUrl
 `
+
         CRequest::createUrl(array('c'=>'base','a'=>'welcome','fid'=>1,'tid'=>123,'other'=>'testeste'));
         <{url c=base a=welcome}> 
 `
 
 # CRequest
 `
+
         CRequest::getController();
+
         CRequest::getAction();
         CRequest::getModule();
         CRequest::closeRouter();
