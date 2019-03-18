@@ -205,30 +205,27 @@
 `
 
 # CRequest
-
 `
-
-CDump(CRequest::getController());
-CDump(CRequest::getAction());
-CDump(CRequest::getModule());
-CDump(CRequest::closeRouter());
-CDump(CRequest::openRouter());
-CDump(CRequest::getUseRouterStatus());
-CDump(CRequest::Args('id'));
-CDump(CRequest::getUrl());
-CDump(CRequest::getUri());
-CDump(CRequest::getIp());
-CDump(CRequest::getPreUrl());
-CDump(CRequest::getAgent());
-CDump(CRequest::getHost());
-CDump(CRequest::getStartTime());
-CDump(CRequest::getRegisterEventTime());
-CDump(CRequest::getPath());
-CDump(CRequest::createUrl());
-CDump(CRequest::disablePOST());
-CDump(CRequest::disableGET());
-CDump(CRequest::isWap());
-
+        CRequest::getController();
+        CRequest::getAction();
+        CRequest::getModule();
+        CRequest::closeRouter();
+        CRequest::openRouter();
+        CRequest::getUseRouterStatus();
+        CRequest::Args('id');
+        CRequest::getUrl();
+        CRequest::getUri();
+        CRequest::getIp();
+        CRequest::getPreUrl();
+        CRequest::getAgent();
+        CRequest::getHost();
+        CRequest::getStartTime();
+        CRequest::getRegisterEventTime();
+        CRequest::getPath();
+        CRequest::createUrl();
+        CRequest::disablePOST();
+        CRequest::disableGET();
+        CRequest::isWap();
 `
 
 # CRedis
