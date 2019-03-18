@@ -209,7 +209,6 @@
 `
 
         CRequest::getController();
-
         CRequest::getAction();
         CRequest::getModule();
         CRequest::closeRouter();
