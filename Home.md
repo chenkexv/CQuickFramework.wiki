@@ -532,7 +532,7 @@ RabbitConfig示例
 	),
 `
 
-# CArraySort、CLog、CSession、CCookie、CValidate、CResponse
+# CArraySort、CLog、CSession、CCookie、CValidate、CResponse、CArrayHelper
 
 `
 
@@ -562,7 +562,11 @@ RabbitConfig示例
 
 
         CResponse::sendHttpRequest("http://www.baidu.com",array("search"=>'test'),"GET",array("USER-AGENT":"test"),30);
-        
+
+        CArrayHelper::sortArrByOneField($array,'key','DESC');
+        CArrayHelper::get($array,'key1.key2',"defaultval");
+        CArrayHelper::resetKey($array,'key1'); //以key1作为键名重新组装一个数组
+
 `
 
 # CGuardController
