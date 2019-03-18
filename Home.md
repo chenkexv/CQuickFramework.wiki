@@ -499,32 +499,6 @@ RabbitConfig示例
 `
 
 
-# 杂项
-
-`
-
-        //AES加密 
-        $encodeString = CEncrypt::AesDecode('string',$key); 
-        $decodeString = CEncrypt::AesDecode($encodeString,$key);
-
-        //邮件
-        $smtp = new CSmtp('smtp.exmail.qq.com',25,'noreply@xx.com','xxxxxxxx'); 
-        $smtp->send('xxx@qq.com',,'标题','内容' , "其他邮件头" , "HTML");
-
-        //分页方法
-        $pageObject = new CPagination('总页码','20'); 
-        $pageObject->setRoute(array('c'=>'base','a'=>'list','type'=>'params')); 
-        $pagestr = $pageObject->fpage(array(3,4,5,6,7)); 
-        $this->assign('page',$pagestr);
-
-        //执行类
-        CApplication::setTimeLimit(0); 
-        CApplication::setTimeLimit(30);    //最大执行30秒 
-        CApplication::setMemoryLimit('1024M'); //最大可用内存1024M 
-        CApplication::setBootParams(array('DB'=>array()));     //设置启动参数 
-        CApplication::runBash('ls /data');
-`
-
 # CMonitor
 
 `
@@ -559,7 +533,7 @@ RabbitConfig示例
 	),
 `
 
-# CArraySort、CLog、CSession、CCookie、CValidate、CResponse、CArrayHelper
+# CArraySort、CLog、CSession、CCookie、CValidate、CResponse、CArrayHelper、CEncrypt、CSmtp、CPagination、CApplication、CHash
 
 `
 
@@ -593,6 +567,29 @@ RabbitConfig示例
         CArrayHelper::sortArrByOneField($array,'key','DESC');
         CArrayHelper::get($array,'key1.key2',"defaultval");
         CArrayHelper::resetKey($array,'key1'); //以key1作为键名重新组装一个数组
+
+        //AES加密 
+        $encodeString = CEncrypt::AesDecode('string',$key); 
+        $decodeString = CEncrypt::AesDecode($encodeString,$key);
+
+        //邮件
+        $smtp = new CSmtp('smtp.exmail.qq.com',25,'noreply@xx.com','xxxxxxxx'); 
+        $smtp->send('xxx@qq.com',,'标题','内容' , "其他邮件头" , "HTML");
+
+        //分页方法
+        $pageObject = new CPagination('总页码','20'); 
+        $pageObject->setRoute(array('c'=>'base','a'=>'list','type'=>'params')); 
+        $pagestr = $pageObject->fpage(array(3,4,5,6,7)); 
+        $this->assign('page',$pagestr);
+
+        //执行类
+        CApplication::setTimeLimit(0); 
+        CApplication::setTimeLimit(30);    //最大执行30秒 
+        CApplication::setMemoryLimit('1024M'); //最大可用内存1024M 
+        CApplication::setBootParams(array('DB'=>array()));     //设置启动参数 
+        CApplication::runBash('ls /data');
+
+        CHash::rand(15,-1);//随机码类型：0，数字+大小写字母；1，数字；2，小写字母；3，大写字母；4，特殊字符；-1，数字+大小写字母+特殊字符
 
 `
 
