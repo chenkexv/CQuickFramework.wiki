@@ -346,15 +346,6 @@ CRequest、CResponse两个内建对象默认会被注入到CDiContainer容器
 * CMailException	处理邮件发送时可能引发此异常.
 * CQueueException	使用消息队列时可能引发此异常.
 
-# CRequest
-
-`
-
-    CRequest::
-
-`
-
-
 # CWather
 
 `
