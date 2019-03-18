@@ -200,7 +200,14 @@
 
 # CReateUrl
 `
-                CDump(CRequest::getController());
+        CRequest::createUrl(array('c'=>'base','a'=>'welcome','fid'=>1,'tid'=>123,'other'=>'testeste'));
+        <{url c=base a=welcome}> 
+`
+
+# CRequest
+`
+
+CDump(CRequest::getController());
 		CDump(CRequest::getAction());
 		CDump(CRequest::getModule());
 		CDump(CRequest::closeRouter());
@@ -220,8 +227,7 @@
 		CDump(CRequest::disablePOST());
 		CDump(CRequest::disableGET());
 		CDump(CRequest::isWap());
-        CRequest::createUrl(array('c'=>'base','a'=>'welcome','fid'=>1,'tid'=>123,'other'=>'testeste'));
-        <{url c=base a=welcome}> 
+
 `
 
 # CRedis
