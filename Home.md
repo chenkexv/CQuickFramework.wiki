@@ -200,7 +200,26 @@
 
 # CReateUrl
 `
-
+        CDump(CRequest::getController());
+	CDump(CRequest::getAction());
+        CDump(CRequest::getModule());
+	CDump(CRequest::closeRouter());
+	CDump(CRequest::openRouter());
+	CDump(CRequest::getUseRouterStatus());
+	CDump(CRequest::Args('id'));
+	CDump(CRequest::getUrl());
+	CDump(CRequest::getUri());
+	CDump(CRequest::getIp());
+	CDump(CRequest::getPreUrl());
+	CDump(CRequest::getAgent());
+	CDump(CRequest::getHost());
+	CDump(CRequest::getStartTime());
+	CDump(CRequest::getRegisterEventTime());
+	CDump(CRequest::getPath());
+	CDump(CRequest::createUrl());
+	CDump(CRequest::disablePOST());
+	CDump(CRequest::disableGET());
+	CDump(CRequest::isWap());
         CRequest::createUrl(array('c'=>'base','a'=>'welcome','fid'=>1,'tid'=>123,'other'=>'testeste'));
         <{url c=base a=welcome}> 
 `
@@ -320,6 +339,15 @@ CRequest、CResponse两个内建对象默认会被注入到CDiContainer容器
 * CHttpException	发送HTTP请求时候可能引发此异常.
 * CMailException	处理邮件发送时可能引发此异常.
 * CQueueException	使用消息队列时可能引发此异常.
+
+# CRequest
+
+`
+
+    CRequest::
+
+`
+
 
 # CWather
 
