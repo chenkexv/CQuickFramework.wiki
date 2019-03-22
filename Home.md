@@ -301,6 +301,8 @@
 * HOOKS_VIEW_GET获取视图前触发
 * HOOKS_VIEW_SHOW驱动呈现视图前触发
 * HOOKS_URL_CREATE创建URL前触发
+* HOOKS_MONITOR_END CGuardController在获取到硬件信息后触发,用于获取硬件信息
+* HOOKS_MAIL_BEFORE CGuardController在发送告警邮件前触发,用以设置邮件模板
 
 # CDiContainer
 通过配置文件自动注入
