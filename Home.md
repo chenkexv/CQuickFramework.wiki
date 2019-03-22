@@ -615,6 +615,13 @@ RabbitConfig示例
 	    'process' => array(
 		    'Crontab' => array('host'=>'/data/test.php','params'=>'base/test','num'=>1,'logs'=>'/data/watch.log'),
 	    ),
+            'moniter' => array(
+		    'run' => true,
+		    'save' => true,
+		    'dbName' => 'main',
+		    'sendMail' => true,
+		    'warn' => '{"cpuUsed":90,"memoryUsed":99,"swapUsed":60,"wlanNetInUsed":1,"wlanNetOutUsed":1,"netInUsed":20,"netOutUsed":20,"diskDataUsed":90,"diskSystemUsed":90,"processNum":1,"blockProcessNum":1,"runProcessNum":1,"tcpTimeWaitNum":1,"loadAverage1":4,"loadAverage5":0,"loadAverage15":0,"dbConnection":600,"dbQps":0,"dbTps":0,"dbSlowQuery":100,"dbSlaveDelay":0,"dbLock":0,"cacheHit":0,"cacheMemUsed":0,"cacheConnection":2000,"cacheQps":0,"cacheForverKeyNum":0,"fpmNum":200,"cliNum":45,"queueLen":2000,"queueUnAck":200,"queuePushRate":1000,"queueGetRate":1000}'
+	    ),
 	
 	    'notify' => array(
 		    'to'=>array('xxx@xxx.com'),
