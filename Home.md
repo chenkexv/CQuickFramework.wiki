@@ -615,7 +615,7 @@ RabbitConfig示例
 	    'process' => array(
 		    'Crontab' => array('host'=>'/data/test.php','params'=>'base/test','num'=>1,'logs'=>'/data/watch.log'),
 	    ),
-            'moniter' => array(
+        'moniter' => array(
 		    'run' => true,
 		    'save' => true,
 		    'dbName' => 'main',
