@@ -198,7 +198,7 @@
        ),
 `
 
-# 模板中封装的风阀
+# 模板中封装的方法
 `
 
         CRequest::createUrl(array('c'=>'base','a'=>'welcome','fid'=>1,'tid'=>123,'other'=>'testeste'));
