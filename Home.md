@@ -198,11 +198,12 @@
        ),
 `
 
-# CReateUrl
+# 模板中封装的风阀
 `
 
         CRequest::createUrl(array('c'=>'base','a'=>'welcome','fid'=>1,'tid'=>123,'other'=>'testeste'));
         <{url c=base a=welcome}> 
+        <{substr str="12345567" l="3" append="..."}>
 `
 
 # CRequest
