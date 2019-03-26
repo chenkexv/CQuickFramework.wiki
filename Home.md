@@ -5,6 +5,7 @@
         CConfig::getInstance()->load('DB'); 
         CConfig::getInstance()->load('DB.main');
         CConfig::getInstance('site')->load('name');
+        CConfig::getInstance('site')->set('name',"newVal");
 `
 # CDatabase
 `
@@ -304,8 +305,10 @@
 * HOOKS_URL_CREATE创建URL前触发
 * HOOKS_MONITOR_END CGuardController在获取到硬件信息后触发,用于获取硬件信息
 * HOOKS_MAIL_BEFORE CGuardController在发送告警邮件前触发,用以设置邮件模板
+
 其他函数
 `
+
         $pluginListFail = CHooks::getPluginLoadFail();
         $pluginListSuccess = CHooks::getPluginLoadSuccess();
 
