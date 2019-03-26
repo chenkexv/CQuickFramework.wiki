@@ -7,6 +7,22 @@
         CConfig::getInstance('site')->load('name');
         CConfig::getInstance('site')->set('name',"newVal");
 `
+
+# CDebug
+调试器,通过此调试类可以dump出本次请求所有的SQL执行参数和状态以及系统所有记录的NOTICE、WARN级别的错误.可用于优化SQL语句.
+
+`
+
+        //临时开启或关闭DEBUG,效果等于mainConfig中的DEBUG,此方法仅对调用时的请求有效.
+        CDebug::debug(true);
+        //输出SQL执行耗时、参数等
+        CDebug::dumpDBExecute();
+        //输出记录到的系统错误
+        CDebug::dumpErrors();
+        CDebug::dumpIncludeFiles();
+        CDebug::dumpMemoryUsed();
+`
+
 # CDatabase
 `
         
