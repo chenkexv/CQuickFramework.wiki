@@ -304,6 +304,14 @@
 * HOOKS_URL_CREATE创建URL前触发
 * HOOKS_MONITOR_END CGuardController在获取到硬件信息后触发,用于获取硬件信息
 * HOOKS_MAIL_BEFORE CGuardController在发送告警邮件前触发,用以设置邮件模板
+其他函数
+`
+        $pluginListFail = CHooks::getPluginLoadFail();
+        $pluginListSuccess = CHooks::getPluginLoadSuccess();
+
+        //布置一个钩子 调用此方法将会触发所有注册到"MY_HOOKS_NAME"的组件方法,并传递可变参数
+        CHooks::callHooks("MY_HOOKS_NAME","params1","params2",...); 
+`
 
 # CDiContainer
 通过配置文件自动注入
