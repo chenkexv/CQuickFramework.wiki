@@ -15,9 +15,7 @@
 
         //临时开启或关闭DEBUG,效果等于mainConfig中的DEBUG,此方法仅对调用时的请求有效.
         CDebug::debug(true);
-        //输出SQL执行耗时、参数等
         CDebug::dumpDBExecute();
-        //输出记录到的系统错误
         CDebug::dumpErrors();
         CDebug::dumpIncludeFiles();
         CDebug::dumpMemoryUsed();
