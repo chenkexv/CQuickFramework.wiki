@@ -15,6 +15,8 @@
 
         //临时开启或关闭DEBUG,效果等于mainConfig中的DEBUG,此方法仅对调用时的请求有效.
         CDebug::debug(true);
+
+        //以下方法默认直接printf,传入参数false关闭printf
         CDebug::dumpDBExecute();
         CDebug::dumpErrors();
         CDebug::dumpIncludeFiles();
