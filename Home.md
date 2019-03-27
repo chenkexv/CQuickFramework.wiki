@@ -563,7 +563,67 @@ RabbitConfig示例
 	),
 `
 
-# CArraySort、CLog、CSession、CCookie、CValidate、CResponse、CArrayHelper、CEncrypt、CSmtp、CPagination、CApplication、CHash
+# CValidate
+验证器,用来验证一个输入是否符合预设的验证的规则.
+验证器的规则,可以通过 validate 配置文件来定义,也可以在获取验证器对象后通过set方法设置.
+`
+
+        //获取一个名为user的验证器单例对象
+        //如果存在application/configs/validate.php 配置文件,此验证器构造时
+        //将自动装载配置文件中名为user的配置项.
+        CValidate::getInstance('user');
+
+        //配置文件demo
+        return array(
+	    'user' => array(
+		'username' => array('type'=>'username','match'=>'','minLength'=>4,'maxLength'=>12,'tips'=>'username'),
+		'password' => array('type'=>'password','match'=>'','minLength'=>6,'maxLength'=>22,'tips'=>'password'),
+		'phone' => array('type'=>'phone','match'=>'','minLength'=>11,'maxLength'=>11,'tips'=>'phone'),
+		'amount' => array('type'=>'float','minVal'=>0.01,'maxVal'=>15,'tips'=>'amount'),
+		'regTime' => array('type'=>'timestamp','tips'=>'regTime','must'=>true),
+		'nickName' => array('type'=>'string','must'=>true),
+	    ),
+        );
+        
+        //也可通过set方法添加验证规则
+        CValidate::getInstance()->set('amount',array('type'=>'float','minVal'=>0.05,'maxVal'=>05,'tips'=>'amount error'));
+
+        //传入数据进行验证
+        $data['username'] = 'a123_A';
+        $data['password'] = '11a2345^%67';
+        $data['email'] = '2528219@12';
+        $data['simpleString'] = 'a1231FDS';
+        $data['idcard'] = '510824199005030213';
+        $data['phone'] = '18812341234';
+        $data['url'] = 'http://www.baidu.com';
+        $data['amount'] = '0.11';
+        $data['json'] = '{2}';
+        $data['number'] = '2123';
+        $data['timestamp'] = time();
+        //验证失败时返回FALSE
+        CDump($s1->check($data));
+
+        //返回出错的提示,此值为若验证规则中包含tips,则返回tips,没有则返回失败的验证规则名称
+        $s1->getLastError();
+        //返回失败的节点,是一个枚举值: "" "type" "length" "val" "match" "must"
+        //组合这2个字段 可以明确知道某个字段在验证某项规则时候出现了什么错误
+        //比如 username length 是判断username长度时失败
+        $s1->getLastErrorCode();
+
+        //其他静态方法
+        CValidate::isPhone('13700000000');
+        CValidate::isEmail('xx@m.com');
+        CValidate::isBetween('username',3,6); //判断字符串长度
+        CValidate::isIDCard('510800xxxxxxx');//是否为公民合法身份证
+        CValidate::isNumber(5);
+        CValidate::isUrl('http://xxx.com');
+        CValidate::isSimpleString();  //   数字字母和下划线/^[A-Za-z]{1}([A-Za-z0-9]|[_])+$/
+        CValidate::isComplexString(); //   数字字母特殊符号 /(?=.*[\\d]+)(?=.*[a-zA-Z]+)(?=.*[^a-zA-Z0-9]+)/
+        CValidate::checkMustField(array(array("id"=>1,'name'=>"name")),array("id")); //检查第一个二维数组是否存在后面的key 
+
+`
+
+# CArraySort、CLog、CSession、CCookie、CResponse、CArrayHelper、CEncrypt、CSmtp、CPagination、CApplication、CHash
 
 `
 
@@ -580,17 +640,6 @@ RabbitConfig示例
         CLog::getInstance()->set("errorlog1","errorInfo2");
         CLog::getInstance()->save();
         CLog::parse("/logs/userlog/errorlog1.log"); //将日志文件 解析成php数组
-
-        CValidate::isPhone('13700000000');
-        CValidate::isEmail('xx@m.com');
-        CValidate::isBetween('username',3,6); //判断字符串长度
-        CValidate::isIDCard('510800xxxxxxx');//是否为公民合法身份证
-        CValidate::isNumber(5);
-        CValidate::isUrl('http://xxx.com');
-        CValidate::isSimpleString();  //   数字字母和下划线/^[A-Za-z]{1}([A-Za-z0-9]|[_])+$/
-        CValidate::isComplexString(); //   数字字母特殊符号 /(?=.*[\\d]+)(?=.*[a-zA-Z]+)(?=.*[^a-zA-Z0-9]+)/
-        CValidate::checkMustField(array(array("id"=>1,'name'=>"name")),array("id")); //检查第一个二维数组是否存在后面的key  
-
 
         CResponse::sendHttpRequest("http://www.baidu.com",array("search"=>'test'),"GET",array("USER-AGENT":"test"),30);
 
