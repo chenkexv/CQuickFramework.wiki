@@ -562,7 +562,7 @@ RabbitConfig示例
 `
 
         'USE_QUICKTEMPLATE' => 1,
-	'TEMPLATE'=>array(
+        'TEMPLATE'=>array(
 		'CQuickTemplate' => array(
 			'CONF_INFO'=>array(
 				 'template_dir' => APP_PATH.'/application/views/default',
