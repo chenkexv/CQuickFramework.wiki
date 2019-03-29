@@ -328,6 +328,10 @@
 * HOOKS_URL_CREATE创建URL前触发
 * HOOKS_MONITOR_END CGuardController在获取到硬件信息后触发,用于获取硬件信息
 * HOOKS_MAIL_BEFORE CGuardController在发送告警邮件前触发,用以设置邮件模板
+* HOOKS_SAFE_STOP 系统检测到webshell函数尝试执行时触发此钩子,用以安全监控.函数列表如下
+
+备注:
+系统禁止的函数 exec,passthru,phpinfo,popen,proc_open,shell_exec,system,parse_ini_file,show_source,assert,pcntl_exec,proc_get_status,dl,putenv
 
 其他函数
 `
