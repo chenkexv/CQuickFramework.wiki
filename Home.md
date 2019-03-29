@@ -10,7 +10,9 @@
 
 # CDebug
 调试器,通过此调试类可以dump出本次请求所有的SQL执行参数和状态以及系统所有记录的NOTICE、WARN级别的错误.可用于优化SQL语句.
+
 此类亦会从内核中Hooks所有函数执行记录并统计效能记录.
+
 此类可打印框架所有内建类的Map.
 
 `
@@ -19,10 +21,10 @@
         CDebug::debug(true);
 
         //以下方法默认直接printf,传入参数true关闭printf
-        CDebug::dumpDBExecute();
         CDebug::dumpErrors();
         CDebug::dumpIncludeFiles();
         CDebug::dumpMemoryUsed();
+        CDebug::dumpDBExecute();       //以HTML表现SQL执行和效能
         CDebug::dumpInternalClass();   //以HTML表现框架内建类Map
         CDebug::dumpClass();           //以HTML输出某个类的Map信息
         CDebug::dumpZval();            //输出一个变量的refcount引用计数值
