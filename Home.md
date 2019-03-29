@@ -329,6 +329,8 @@
 * HOOKS_MONITOR_END CGuardController在获取到硬件信息后触发,用于获取硬件信息
 * HOOKS_MAIL_BEFORE CGuardController在发送告警邮件前触发,用以设置邮件模板
 * HOOKS_SAFE_STOP 系统检测到webshell函数尝试执行时触发此钩子,用以安全监控.函数列表如下
+* HOOKS_BASH_BEFORE 系统执行bash命令前触发,传入准备执行的命令
+* HOOKS_BASH_END 系统执行bash命令完成后触发,传入执行的命令和响应的结果
 
 备注:
 系统禁止的函数 exec,passthru,phpinfo,popen,proc_open,shell_exec,system,parse_ini_file,show_source,assert,pcntl_exec,proc_get_status,dl,putenv
@@ -677,7 +679,7 @@ RabbitConfig示例
         CApplication::setTimeLimit(30);    //最大执行30秒 
         CApplication::setMemoryLimit('1024M'); //最大可用内存1024M 
         CApplication::setBootParams(array('DB'=>array()));     //设置启动参数 
-        CApplication::runBash('ls /data');
+        CApplication::runBash('ls /data');   //调用此函数必然生成一条位于logs/safe/runBash.log下的日志记录
 
         CHash::rand(15,-1);//随机码类型：0，数字+大小写字母；1，数字；2，小写字母；3，大写字母；4，特殊字符；-1，数字+大小写字母+特殊字符
 
