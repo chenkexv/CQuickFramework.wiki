@@ -636,12 +636,10 @@ RabbitConfig示例
 
 `
 
-# CArraySort、CLog、CSession、CCookie、CResponse、CArrayHelper、CEncrypt、CSmtp、CPagination、CApplication、CHash
+# CLog、CSession、CCookie、CResponse、CArrayHelper、CEncrypt、CSmtp、CPagination、CApplication、CHash
 
 `
 
-        CArraySort::sortArrayAsc(array $array,string $sortKey);
-        CArraySort::sortArrayDesc(array $array,string $sortKey);
 
         CSession::get('user');
         CSession::set('user',$user);
