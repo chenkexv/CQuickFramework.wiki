@@ -13,6 +13,8 @@
 * 此类记录SQL执行记录和效能可优化SQL语句.
 * 此类亦会从内核中Hooks所有函数执行记录并统计效能记录.
 * 此类可打印框架所有内建类的Map.
+* 开启dumpTrace需增加配置php.ini, CMyFrameExtension.open_trace=1  默认关闭, 为1开启
+* 关闭高危函数检测需要增加配置 CMyFrameExtension.open_shell_check=0 默认开启,为0关闭
 
 `
 
