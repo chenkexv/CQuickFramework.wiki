@@ -730,6 +730,7 @@ RabbitConfig示例
 		    'pass'=>'xxx',
 		    'delay' => 300,
 		    'title' => '运维异常告警',
+                    'template' => 'mail/watchMail' //可选,邮件样式模板,有则使用框架的模板渲染此HTML,没有则使用简单的说明文本
 	    ),
     );
 `
