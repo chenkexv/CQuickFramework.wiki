@@ -2,7 +2,7 @@
 CConfig类用于在php代码中获取application/configs/下定义的配置文件.框架配置文件分为2类,一类位于php.ini中,与框架本身相关.一类位于application/configs/*.php文件中,与程序业务逻辑相关.
 位于php.ini中的预设配置如下:
 * CMyFrameExtension.open_trace=0 默认为0,为1时框架将记录程序所有函数的调用trace信息,用以跟踪性能消耗.
-* CMyFrameExtension.open_shell_check=1 默认为1,为1时框架将对exec、shell_exec之类易被webshell利用的函数进行阻止,当检测到此类函数尝试会调用时,将检测watch配置文件,如果配置有通知邮箱,将触发预警邮件,同时触发HOOKS_SAFE_STOP钩子.
+* CMyFrameExtension.open_shell_check=1 默认为1,为1时框架将对exec、shell_exec之类易被webshell利用的函数进行阻止,当检测到此类函数尝试被调用时,将触发HOOKS_SAFE_STOP钩子,同时检测watch配置文件的notify项,若此项符合配置,系统将发送告警邮件.
 
 在程序中获取配置的调用示例
 `
