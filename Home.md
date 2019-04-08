@@ -389,7 +389,7 @@ CRequest、CResponse两个内建对象默认会被注入到CDiContainer容器
 * CClassNotFoundException	无法找到对象时将引发此异常.
 * CDbException	DB操作做任何语法或者类型都将引发该异常.
 * CModelException	使用CModel类时可能引发此异常.
-* CRouteException	对系统路由对象进行操作可能引发此异常,由CMyFrame引发的该异常将转为致命错误报告.
+* CRouteException	对系统路由对象进行操作可能引发此异常.
 * CSessionCookieException	操作由框架提供的CSession对象时可能引发该异常.
 * CViewException	操作视图对象时可能引发该异常.
 * CShellException	执行进程守护时可能引发此异常.
