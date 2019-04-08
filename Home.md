@@ -383,9 +383,9 @@ CRequest、CResponse两个内建对象默认会被注入到CDiContainer容器
 
 # Exception
 * CException	异常基类,该类继承Exception,所有框架异常类均有此类派生.
-* CPluginException	调用CHooks::registerHook()向系统注册钩子时,错误的参数或者类型将引发此异常.
-* CacheException	连接Memcached失败时将引发此异常
-* CRedisException	连接Redis失败时将引发此异常.
+* CPluginException	注册Hooks、调用Hooks及插件相关错误将引发此异常.
+* CacheException	Memcached相关错误将引发此异常
+* CRedisException	操作Redis发生错误时将引发此异常.
 * CClassNotFoundException	无法找到对象时将引发此异常.
 * CDbException	DB操作做任何语法或者类型都将引发该异常.
 * CModelException	使用CModel类时可能引发此异常.
