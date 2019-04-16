@@ -265,6 +265,7 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
         CRequest::disablePOST();
         CRequest::disableGET();
         CRequest::isWap();
+        CRequest::isCli();  
 `
 
 # CRedis
