@@ -645,7 +645,7 @@ RabbitConfig示例
         CValidate::isUrl('http://xxx.com');
         CValidate::isSimpleString();  //   数字字母和下划线/^[A-Za-z]{1}([A-Za-z0-9]|[_])+$/
         CValidate::isComplexString(); //   数字字母特殊符号 /(?=.*[\\d]+)(?=.*[a-zA-Z]+)(?=.*[^a-zA-Z0-9]+)/
-        CValidate::checkMustField(array("id"=>1,'name'=>"name"),array("id")); //检查第一个数组是否必有后面的key 
+        CValidate::checkMustField(array(array("id"=>1,'name'=>"name")),array("id")); //检查二维数组的每一个值是否必有后面的key 
 
 `
 
