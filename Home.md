@@ -646,7 +646,7 @@ RabbitConfig示例
         CValidate::isSimpleString();  //   数字字母和下划线/^[A-Za-z]{1}([A-Za-z0-9]|[_])+$/
         CValidate::isComplexString(); //   数字字母特殊符号 /(?=.*[\\d]+)(?=.*[a-zA-Z]+)(?=.*[^a-zA-Z0-9]+)/
         CValidate::checkMustField(array(array("id"=>1,'name'=>"name")),array("id")); //检查二维数组的每一个值是否必有后面的key 
-
+        CValidate::checkMustKeys(array("id"=>1,'name'=>"name"),array("id")); //检查数据是否必有后面的键
 `
 
 # CLog、CSession、CCookie、CResponse、CArrayHelper、CEncrypt、CSmtp、CPagination、CApplication、CHash
