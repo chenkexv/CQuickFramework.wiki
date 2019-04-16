@@ -239,6 +239,7 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
         CRequest::createUrl(array('c'=>'base','a'=>'welcome','fid'=>1,'tid'=>123,'other'=>'testeste'));
         <{url c=base a=welcome}> 
         <{substr str="12345567" l="3" append="..."}>
+        <{showHTML c=$html}>   //显示html内容 不会被转码
 `
 
 # CRequest
