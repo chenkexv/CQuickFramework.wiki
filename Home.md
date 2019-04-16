@@ -27,6 +27,9 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
         //临时开启或关闭DEBUG,效果等于mainConfig中的DEBUG,此方法仅对调用时的请求有效.
         CDebug::debug(true);
 
+        //直接打印变量
+        CDebug::dump($a);  //等同于CDump($a)
+
         //以下方法默认直接printf,传入参数true关闭printf
         CDebug::dumpErrors();
         CDebug::dumpIncludeFiles();
