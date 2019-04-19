@@ -14,6 +14,15 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
         CConfig::getInstance('site')->set('name',"newVal");
 `
 
+主配置文件 重要配置项说明
+DEBUG : 是否启动Debug模式,Debug模式会输出错误信息,并记录Notice、warn等信息.
+DEBUG_IP : 数组,在此白名单的IP请求页面时候可通过附加get参数debug,查看调试信息.
+USE_QUICKTEMPLATE : 布尔,为1时 使用框架自带视图.为0时使用smarty.
+LOAD_PLUGIN : 布尔,为1时将加载插件.
+AUTO_SESSION : 布尔,自动开启SESSION
+
+更多配置参见附件的代码.
+
 # CDebug
 调试器,提供类似XDebug在PHP内的调试功能.
 * 此类记录SQL执行记录和效能可优化SQL语句.
