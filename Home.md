@@ -773,189 +773,182 @@ RabbitConfig示例
 
 `
 
+    return array(
 
-/**
- * 主项目配置文件参考
- */
+        /**
+         * 数据库配置  默认配置键为 main
+         * 调用 CDatabase::getInstance() 时默认获取main的配置
+         * 可配置N个 以 CDatabase::getInstance('db2') 形式获取
+         */
+        'DB'=>array(
 
-return array(
-
-    /**
-     * 数据库配置  默认配置键为 main
-     * 调用 CDatabase::getInstance() 时默认获取main的配置
-     * 可配置N个 以 CDatabase::getInstance('db2') 形式获取
-     */
-    'DB'=>array(
-
-        'main'=>array(
-            'slaves'=>array(
-                'connectionString' => 'mysql:host=127.0.0.1;dbname=test',
-                'masterRead' => false,
-                'username' => 'xxxx',
-                'password' => 'xxxx',
-                'charset' => 'utf8',
-                'tablePrefix' => 'xx_',
-            ),
-            'master'=>array(
-                'connectionString' => 'mysql:host=127.0.0.1;dbname=test',
-                'slavesWrite' => false,
-                'username' => 'xxxx',
-                'password' => 'xxxx',
-                'charset' => 'utf8',
-                'tablePrefix' => 'xx_',
-            ),
-        ),
-    ),
-    
-    /**
-     * 视图相关配置
-     * 框架使用C语言实现了一个编译型视图引擎,此视图支持绝大部分smarty语言.使用smarty的模板可直接移植.
-     * USE_QUICKTEMPLATE 为 1时使用系统自带引擎.
-     */
-    'USE_QUICKTEMPLATE' => 1,
-    'TEMPLATE'=>array(
-        
-        //smarty模板
-        'smarty' => array(
-            'TEMPLATE_PATH'=> APP_PATH.'/vendors/smarty/libs/Smarty.class.php',
-            'CONF_INFO'=>array(
-                 'template_dir' => APP_PATH.'/application/views/default',
-                 'compile_dir' => APP_PATH.'/__runtime/script',
-                 'cache_dir' => APP_PATH.'/__runtime/html',
-                 'left_delimiter' => '<{',
-                 'right_delimiter' => '}>',
-                 'allow_php_tag' => true,
-                 'caching'=>false,
-                 'cache_lifetime'=>100,
-            )
+                'main'=>array(
+                        'slaves'=>array(
+                                'connectionString' => 'mysql:host=127.0.0.1;dbname=test',
+                                'masterRead' => false,
+                                'username' => 'xxxx',
+                                'password' => 'xxxx',
+                                'charset' => 'utf8',
+                                'tablePrefix' => 'xx_',
+                        ),
+                        'master'=>array(
+                                'connectionString' => 'mysql:host=127.0.0.1;dbname=test',
+                                'slavesWrite' => false,
+                                'username' => 'xxxx',
+                                'password' => 'xxxx',
+                                'charset' => 'utf8',
+                                'tablePrefix' => 'xx_',
+                        ),
+                ),
         ),
         
-        'CQuickTemplate' => array(
-            'CONF_INFO'=>array(
-                 'template_dir' => APP_PATH.'/application/views/default',
-                 'compile_dir' => APP_PATH.'/__runtime/script', 
-                 'cache_dir' => APP_PATH.'/__runtime/html',
-                 'left_delimiter' => '<{',
-                 'right_delimiter' => '}>',
-                 'caching'=>false,
-                 'cache_lifetime'=>100,
-            )
+        /**
+         * 视图相关配置
+         * 框架使用C语言实现了一个编译型视图引擎,此视图支持绝大部分smarty语言.使用smarty的模板可直接移植.
+         * USE_QUICKTEMPLATE 为 1时使用系统自带引擎.
+         */
+        'USE_QUICKTEMPLATE' => 1,
+        'TEMPLATE'=>array(
+                
+                //smarty模板
+                'smarty' => array(
+                        'TEMPLATE_PATH'=> APP_PATH.'/vendors/smarty/libs/Smarty.class.php',
+                        'CONF_INFO'=>array(
+                                 'template_dir' => APP_PATH.'/application/views/default',
+                                 'compile_dir' => APP_PATH.'/__runtime/script',
+                                 'cache_dir' => APP_PATH.'/__runtime/html',
+                                 'left_delimiter' => '<{',
+                                 'right_delimiter' => '}>',
+                                 'allow_php_tag' => true,
+                                 'caching'=>false,
+                                 'cache_lifetime'=>100,
+                        )
+                ),
+                
+                'CQuickTemplate' => array(
+                        'CONF_INFO'=>array(
+                                 'template_dir' => APP_PATH.'/application/views/default',
+                                 'compile_dir' => APP_PATH.'/__runtime/script', 
+                                 'cache_dir' => APP_PATH.'/__runtime/html',
+                                 'left_delimiter' => '<{',
+                                 'right_delimiter' => '}>',
+                                 'caching'=>false,
+                                 'cache_lifetime'=>100,
+                        )
+                ),
+                
         ),
         
-    ),
-    
-    /**
-     * 路由重写
-     * OPEN 是否开重写
-     * TYPE 默认的重写规则,即如果重写规则不含有某URL,但框架却又开启重写时的默认规则,0为index.php?a=1&b=2;1为 a/1/b/2 格式;2为 a-1-b-2.html格式;
-     */
-    'URLRewrite'=>array(
-        'OPEN' => 'on',
-        'TYPE' => 1,
-        'LIST' => array(
-            'login.html' => 'base@login',
-            'space/<username:\\w+>.html' =>'space@detail',
-            'news-<id:\\d+>.html' => 'news@detail',
+        /**
+         * 路由重写
+         * OPEN 是否开重写
+         * TYPE 默认的重写规则,即如果重写规则不含有某URL,但框架却又开启重写时的默认规则,0为index.php?a=1&b=2;1为 a/1/b/2 格式;2为 a-1-b-2.html格式;
+         */
+        'URLRewrite'=>array(
+                'OPEN' => 'on',
+                'TYPE' => 1,
+                'LIST' => array(
+                        'login.html' => 'base@login',
+                        'space/<username:\\w+>.html' =>'space@detail',
+                        'news-<id:\\d+>.html' => 'news@detail',
+                ),
         ),
-    ),
-    
-    /**
-     * 注册到系统类目录 此目录下的类自动载入 
-     */
-    'IMPORT'=>array(
-        'application.models.*',
-        'application.classes.*',
-    ),
-    
-    /**
-     * sesion cookiep配置
-     * AutoSession为true时 将自动开启session 
-     * session是极大降低系统效率,API之类的系统应关闭session
-     */ 
-    'AUTO_SESSION'            => true,
-    'SESSION_MEMCACHE'        => false,
-    'SESSION_MEMCAHCE_HOST' => '127.0.0.1:11211',
-    
-    /**
-     * 调试配置
-     * debug打开时 将报错错误界面,并记录warn、notice等信息
-     * 请求IP位于DEBUG_IP中时, 可附加get参数debug 显示信息调试信息
-     * close_debuger 默认为false,设为true时,系统不再加载使用C扩展编写的Debug插件
-     */
-    'DEBUG'                 => true,
-    'DEBUG_IP'                => array('10.0.18.4','125.71.211.185'),
-    'CLOSE_DEBUGER'            => false,
-    
-    /**
-     * 插件配置 
-     * load_plugin为true时 系统将加载位于plugin_path下的合法插件
-     */
-    'LOAD_PLUGIN'            => true,
-    'PLUGIN_PATH'            => 'plugins',
-    
-    
-    /**
-     * GZIP配置 默认关闭
-     * gzip 布尔型,是否开启
-     * GZIP_LEVEL 数字1-10 压缩级别
-     * 通常在nginx开启后 不需在程序中开启GZIP
-     */
-    'GZIP'                    => true,
-    'GZIP_LEVEL'            => 6,
-    
-    
-    /**
-     * 默认路由配置
-     * default_controller 首页控制器
-     * default_action 首页方法
-     * action_prefix 控制器前缀
-     * use_module 是否启动多模块 子域名项目
-     * default_index 生成路由地址时,默认生成的首页样式
-     * allow_index 允许通过的首页地址,
-     */
-    'DEFAULT_CONTROLLER'     => 'website',    
-    'DEFAULT_ACTION'         => 'index',
-    'ACTION_PREFIX'            => 'Action_',
-    'DEFAULT_MODLUE'         => 'test',
-    'USE_MODULE'            => false,
-    'DEFALUT_INDEX'         => 'index',    
-    'ALLOW_INDEX'            => array('index.html','index.asp','index'),    
-    
-    /**
-     * 杂项配置
-     * 字符集和时区
-     */
-    'CHARSET'                 => 'utf-8',    
-    'TIME_ZONE'             => 'PRC',
-    
-    
-    /**
-     * Redis配置
-     * redis_host redispost redispassword 定义使用的redis 对应CRedis::getInstance()
-     * 多个redis可配置在redis_server中 对应CRedis::getInstance('redis2')
-     * 没有密码时 无需配置redis_password键即可
-     */
-    'REDIS_HOST'            => '127.0.0.1',
-    'REDIS_PORT'            => 6379,
-    'REDIS_PASSWORD'        => 'xxxx',
-    'REDIS_TIMEOUT'            =>3,
-    'REDIS_SERVER'         => array(
-        'redis2' => array('host'=>'127.0.0.1','port'=>6379,'timeout'=>3,'passwrod'=>'xxxx'),
-     ),
-    
-    /**
-     * 消息队列配置
-     * 多个队列用多个键配置
-     * 默认为main 对应 CRabbit::getInstance();
-     * 其他的UI对应  CRabbit::getInstance('other');
-     */
-    'RABBITMQ'  => array(
-        'main' => array(
-            'connection' => array('host' => '10.10.89.99','port' => '5672','login' => 'sdk_api','password' => 'skymoons1qazxsw2','vhost'=>'/'),
-        )
-    ),
-    
-    
-);
+        
+        /**
+         * 注册到系统类目录 此目录下的类自动载入 
+         */
+        'IMPORT'=>array(
+                'application.models.*',
+                'application.classes.*',
+        ),
+        
+        /**
+         * sesion cookiep配置
+         * AutoSession为true时 将自动开启session 
+         * session是极大降低系统效率,API之类的系统应关闭session
+         */ 
+        'AUTO_SESSION'                        => true,
+        'SESSION_MEMCACHE'                => false,
+        'SESSION_MEMCAHCE_HOST' => '127.0.0.1:11211',
+        
+        /**
+         * 调试配置
+         * debug打开时 将报错错误界面,并记录warn、notice等信息
+         * 请求IP位于DEBUG_IP中时, 可附加get参数debug 显示信息调试信息
+         * close_debuger 默认为false,设为true时,系统不再加载使用C扩展编写的Debug插件
+         */
+        'DEBUG'                                 => true,
+        'DEBUG_IP'                                => array('10.0.18.4','125.71.211.185'),
+        'CLOSE_DEBUGER'                        => false,
+        
+        /**
+         * 插件配置 
+         * load_plugin为true时 系统将加载位于plugin_path下的合法插件
+         */
+        'LOAD_PLUGIN'                        => true,
+        'PLUGIN_PATH'                        => 'plugins',
+        
+        
+        /**
+         * GZIP配置 默认关闭
+         * gzip 布尔型,是否开启
+         * GZIP_LEVEL 数字1-10 压缩级别
+         * 通常在nginx开启后 不需在程序中开启GZIP
+         */
+        'GZIP'                                        => true,
+        'GZIP_LEVEL'                        => 6,
+        
+        
+        /**
+         * 默认路由配置
+         * default_controller 首页控制器
+         * default_action 首页方法
+         * action_prefix 控制器前缀
+         * use_module 是否启动多模块 子域名项目
+         * default_index 生成路由地址时,默认生成的首页样式
+         * allow_index 允许通过的首页地址,
+         */
+        'DEFAULT_CONTROLLER'         => 'website',        
+        'DEFAULT_ACTION'                 => 'index',
+        'ACTION_PREFIX'                        => 'Action_',
+        'DEFAULT_MODLUE'                 => 'test',
+        'USE_MODULE'                        => false,
+        'DEFALUT_INDEX'                 => 'index',        
+        'ALLOW_INDEX'                        => array('index.html','index.asp','index'),        
+        
+        /**
+         * 杂项配置
+         * 字符集和时区
+         */
+        'CHARSET'                                 => 'utf-8',        
+        'TIME_ZONE'                         => 'PRC',
+        
+        
+        /**
+         * Redis配置
+         * redis_host redispost redispassword 定义使用的redis 对应CRedis::getInstance()
+         * 多个redis可配置在redis_server中 对应CRedis::getInstance('redis2')
+         * 没有密码时 无需配置redis_password键即可
+         */
+        'REDIS_HOST'                        => '127.0.0.1',
+        'REDIS_PORT'                        => 6379,
+        'REDIS_PASSWORD'                => 'xxxx',
+        'REDIS_TIMEOUT'                        =>3,
+        'REDIS_SERVER'                 => array(
+                'redis2' => array('host'=>'127.0.0.1','port'=>6379,'timeout'=>3,'passwrod'=>'xxxx'),
+         ),
+        
+        /**
+         * 消息队列配置
+         * 多个队列用多个键配置
+         * 默认为main 对应 CRabbit::getInstance();
+         * 其他的UI对应  CRabbit::getInstance('other');
+         */
+        'RABBITMQ'  => array(
+                'main' => array(
+                        'connection' => array('host' => '10.10.89.99','port' => '5672','login' => 'sdk_api','password' => 'skymoons1qazxsw2','vhost'=>'/'),
+                )
+        ), 
+    );
 
 `
