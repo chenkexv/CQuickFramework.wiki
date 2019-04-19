@@ -946,7 +946,7 @@ RabbitConfig示例
          */
         'RABBITMQ'  => array(
                 'main' => array(
-                        'connection' => array('host' => '10.10.89.99','port' => '5672','login' => 'sdk_api','password' => 'skymoons1qazxsw2','vhost'=>'/'),
+                        'connection' => array('host' => '127.0.0.1','port' => '5672','login' => 'xxx','password' => 'xxx','vhost'=>'/'),
                 )
         ), 
     );
