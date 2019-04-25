@@ -617,6 +617,28 @@ RabbitConfig示例
 	),
 `
 
+# CFtp
+对FTP函数的封装
+FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getInstance('key')指定使用ftp配置.
+`
+
+    'ftp'=>array(
+        'main'=>array('hostname'=>'xxx','username'=>'xx','password'=>'xx','port'=>21,'passive'=>true);
+    )
+
+    CFtp::getInstance()->mkdir('ftpTest1');
+    CFtp::getInstance()->upload('/ftpTest1/index.php',APP_PATH.'/index.php');
+
+    //other function
+    CFtp::getInstance()->chdir('ftpTest1');
+    CFtp::getInstance()->getConnection();
+    CFtp::getInstance()->deleteDir('ftpTest1');
+    CFtp::getInstance()->deleteFile('/ftpTest1/1.txt');
+    CFtp::getInstance()->chmod('ftpTest1','0755');
+    CFtp::getInstance()->list('ftpTest1');
+
+`
+
 # CValidate
 验证器,用来验证一个输入是否符合预设的验证的规则.
 验证器的规则,可以通过 validate 配置文件来定义,也可以在获取验证器对象后通过set方法设置.
