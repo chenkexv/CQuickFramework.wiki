@@ -972,4 +972,10 @@ FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getI
         ), 
     );
 
+       /**
+        * FTP相关配置 使用时才需要
+        */
+        'ftp'=>array(
+            'main'=>array('hostname'=>'xxx','username'=>'xx','password'=>'xx','port'=>21,'passive'=>true);
+        )
 `
