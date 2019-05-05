@@ -252,8 +252,8 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
 `
 
 # 多语言本地化
-* 多语言的语言包放置于 APP_PATH/application/configs/ 下
-* 例如 APP_PATH/application/configs/zh-cn.php.
+* 多语言的语言包放置于 APP_PATH/application/languages/ 下
+* 例如 APP_PATH/application/languages/zh-cn.php.
 * 可通过main配置文件DEFAULT_LANG 设置默认语言包.当存在DEFAULT_LANG配置时,系统将开启多语言侦测.
 * 框架会依次获取GET POST COOKIE中的lang键来识别当前语言.识别后 优先加载本地请求指定的语言包.若找不到则使用DEFAULT_LANG.
 * 可在控制器的__before中$this->langType 来强制指定语言包.
