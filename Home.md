@@ -699,7 +699,7 @@ FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getI
         CValidate::checkMustKeys(array("id"=>1,'name'=>"name"),array("id")); //检查数据是否必有后面的键
 `
 
-# CLog、CSession、CCookie、CResponse、CArrayHelper、CEncrypt、CSmtp、CPagination、CApplication、CHash
+# CLog、CSession、CCookie、CResponse、CArrayHelper、CEncrypt、CSmtp、CPagination、CApplication、CHash、CTime
 
 `
 
@@ -744,6 +744,10 @@ FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getI
 
         CHash::rand(15,-1);//随机码类型：0，数字+大小写字母；1，数字；2，小写字母；3，大写字母；4，特殊字符；-1，数字+大小写字母+特殊字符
 
+        //口语化时间
+        CTime::getTimestampToSay(time()-86400*2-1);  // 返回   1天前 13:32
+        CTime::getTimeareaToSay(time()-86402,time()); //返回 2天2小时
+        CTime::getAllDaysInDates('2019-04-03','2019-05-04'); //返回2个日期间所有的天数
 `
 
 # CGuardController
