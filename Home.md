@@ -621,7 +621,9 @@ RabbitConfig示例
 对图片处理封装 
 支持缩略图、水印、变灰几个操作
 
+
 `
+
     $object = new CImage(APP_PATH.'/static/1.png');   //加载图片
     $object->show(); //显示图片
     $object->resize(700,0)->show();  //宽度为700 等比计算高度缩小图片后 显示图片
