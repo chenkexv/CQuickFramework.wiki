@@ -308,11 +308,13 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
 * 默认加载器不需要做任何配置,开发者可以直接在项目尝试new任何一个类,加载器会自动进行搜寻和加载.
 * 可以对加载器进行配置,以便其更快的完成类目搜寻.
 * 可以完全关闭默认加载器,使用自定义加载器.
+
+`
+  
+  CLoader::registerClassMap(array('test'=>APP_PATH.'/otherClassDir/test.php','test1'=>APP_PATH.'/otherClassDir/test1.php'));
+    CLoader::registerClassMap('test',APP_PATH.'/otherClassDir/test.php');   
 `
 
-        CLoader::registerClassMap(array('test'=>APP_PATH.'/otherClassDir/test.php','test1'=>APP_PATH.'/otherClassDir/test1.php')); 
-        CLoader::registerClassMap('test',APP_PATH.'/otherClassDir/test.php');   
-`
 通过配置文件设置自动装载的目录
 `
 
