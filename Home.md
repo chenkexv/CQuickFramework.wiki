@@ -617,6 +617,32 @@ RabbitConfig示例
 	),
 `
 
+# CImage
+对图片处理封装 
+支持缩略图、水印、变灰几个操作
+
+`
+    $object = new CImage(APP_PATH.'/static/1.png');   //加载图片
+    $object->show(); //显示图片
+    $object->resize(700,0)->show();  //宽度为700 等比计算高度缩小图片后 显示图片
+
+    //缩小图片 并在右下角添加水印后 保存到新路径
+    //setWaterMask第2个参数为枚举 可为123456 代表水印位置 分为左上 右上 左下 右下 中间 随机
+    $object->resize(700,0)->setWaterMask(APP_PATH.'/static/shuiyin.png',4)->save(APP_PAHT."/static/new.png");
+    
+    //先添加水印 再等比缩小
+    $object->setWaterMask(APP_PATH.'/static/shuiyin.png',4)->resize(700,0)->save(APP_PAHT."/static/new.png");
+
+    //将图片变灰后 显示或保存
+    $object->setGrayScale()->show();
+
+    //设置保存图片的质量 取值为0-100
+    $object->setQuality()->save(APP_PAHT."/static/new.png");
+
+    //对图片添加滤镜 更多滤镜参见php官方文档
+    $object->setFilter(IMG_FILTER_BRIGHTNESS)->show();
+`
+
 # CFtp
 对FTP函数的封装
 FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getInstance('key')指定使用ftp配置.
