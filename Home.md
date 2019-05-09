@@ -1,3 +1,19 @@
+# 框架安装
+* 安装方法跟其他扩展一样
+1. PHP_PATH/bin/phpize
+2. ./configure --with-php-config=PHP_PATH/bin/php-config
+3. make && make install
+4. 编辑php.ini文件加入一行 extension=CMyFrameExtension.so
+5. 重启php-fpm或http服务
+* 其中PHP_PATH为php可执行文件所在目录
+* 安装完成后,进入你的网站目录运行如下命令,将自动生成文件目录
+
+`
+
+        php -r "CMyFrameExtension_createProject();";
+
+`
+
 # CConfig
 CConfig类用于在php代码中获取application/configs/下定义的配置文件.框架配置文件分为2类,一类位于php.ini中,与框架本身相关.一类位于application/configs/*.php文件中,与程序业务逻辑相关.
 位于php.ini中的预设配置如下:
