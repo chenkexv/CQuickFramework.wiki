@@ -746,7 +746,7 @@ FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getI
         CValidate::checkMustKeys(array("id"=>1,'name'=>"name"),array("id")); //检查数据是否必有后面的键
 `
 
-# CLog、CSession、CCookie、CResponse、CArrayHelper、CEncrypt、CSmtp、CPagination、CApplication、CHash、CTime、CWord
+# CLog、CSession、CCookie、CResponse、CArrayHelper、CEncrypt、CSmtp、CPagination、CApplication、CHash、CTime、CWord、CTree
 
 `
 
@@ -799,6 +799,26 @@ FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getI
         //获取中文拼音字母
         CWord::getStringFirstChar("中文字母"); // 返回Z
         CWord::getStringFirstChar("中文字母",true); //返回 ZWZM
+
+        //生成二维平行的树形结构 在名字前进行填充 形成缩进
+        $data = array(
+                array('id'=>1,'names'=>'name1','parentId'=>0),
+                array('id'=>2,'names'=>'name2','parentId'=>1),
+                array('id'=>3,'names'=>'name3','parentId'=>1),
+                array('id'=>4,'names'=>'name4','parentId'=>2),
+                array('id'=>5,'names'=>'name5','parentId'=>2),
+        );
+        $tree = CTree::getLeftPaddingTree($data,array('prefix'=>'&nbsp;&nbsp')); //子节点依次递进缩进2个空格
+        //生成竖向的tree子结构
+        $tree = CTree::getTreeArray($data);
+        //可通过setConfig告知类库传入的数据中主键、名字、父节点ID所使用的数组键名
+        //若传入的数据 键名与系统默认的id、parent_id、name一致,则无需额外调用setConfigs函数
+        CTree::setConfigs(array(
+                'primary_key' => 'id',        //主键的键名  默认为id
+                'parent_key' => 'parentId',   //父节点ID的键名 默认为parent_id
+                'name'=>'names',              //缩进名称的键名  默认为name
+                'children_key' => 'children'  //子节点数目的键名  默认children
+        ));
 `
 
 # CGuardController
