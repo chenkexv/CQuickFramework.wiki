@@ -544,6 +544,10 @@ RabbitConfig示例
 
 # CConsumer
 
+* 消费者对象目前支持后端的队列有RabbitMQ、Redis的List结构.
+* 通过调用 setMQType("redis") 指定后端队列类型,参数目前可为 redis/rabbit   缺省时默认rabbit
+* setMQType为Redis时 应调用setListKey("listName","lpop") 指定list的名称和出队列的方向 默认为左出
+* setMQType为Rabbit时 应调用setProducter('QuickDeviceExchange','appInstallRoute','getDeviceQueue')
 `
 
     class demoConsumer{ 
@@ -553,6 +557,7 @@ RabbitConfig示例
              
                   //获取一个消费对象 
                   $consumer = new CConsumer(); 
+                  $consumer->setMQType("rabbit")       //队列类型 默认或缺省时为rabbit ,支持redis/rabbit 2个枚举值
                   $consumer->setEmptySleepTime(1);    //设置队列空闲时沉睡时间1秒 
                   $consumer->setMQId('main');        //设置链接的Rabbit对象为main 
                   $consumer->setProcessMaxNum(100000);    //设置程序最大处理次数 超过次数 程序中止 传0则不限制 
