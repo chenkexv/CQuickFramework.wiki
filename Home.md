@@ -567,6 +567,7 @@ RabbitConfig示例
                   $consumer->setTimeLimit(0);        //设置程序执行的最大时间 超过时程序中止 
                   $consumer->setLogName('consuerLog');    //设置日志名称 
                   $consumer->setProducer('QuickDeviceExchange','appInstallRoute','getDeviceQueue');        //设置生产者的交换路由信息 
+                  $consumer->setListKey("listName","rpop");   //队列为redis时需调用此方法指定list名称和出list方向 默认为lpop
                   $consumer->registerHeartbeatCallback($this,'heartbeat',60);        //注册心跳回调 空闲时每60秒或每次消息处理前触发心跳函数 
                   $consumer->registerMessageCallback($this,'messageProcess');        //注册消息回调 
                   $consumer->run();    //开始执行 执行后 程序将处于阻塞状态 有消息时候则会触发消息回调  
