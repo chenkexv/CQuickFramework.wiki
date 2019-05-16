@@ -548,6 +548,8 @@ RabbitConfig示例
 * 通过调用 setMQType("redis") 指定后端队列类型,参数目前可为 redis/rabbit   缺省时默认rabbit
 * setMQType为Redis时 应调用setListKey("listName","lpop") 指定list的名称和出队列的方向 默认为左出
 * setMQType为Rabbit时 应调用setProducter('QuickDeviceExchange','appInstallRoute','getDeviceQueue')
+
+
 `
 
     class demoConsumer{ 
