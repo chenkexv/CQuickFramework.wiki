@@ -66,6 +66,38 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
         CDebug::dumpTrace();           //以HTML输出函数调用类库和效能 cli下无效,仅当当前请求IP符合DEBUG_IP白名单时记录
 `
 
+# CHashTable
+面向对象的Map封装
+`
+        $s = new CHashTable();
+        $s->set('test',array('k'=>'123321'));
+        $s->remove('test');
+        $s->set('test',array('k'=>'123321'));
+        $s->get("test.k"); //支持以.的形式直接获取多维数组的子健值
+        $s->clear();
+        $s->set(0,array('id'=>1));
+        $s->toString();  //转为符合http协议的参数字符串如 k1=v1&k2=v2
+        $s->toJson();
+        $s->toArray();
+        $s->toSerialize();
+        $s->contains(1);  //判断是否包含值为1的数据
+        $s->exist('1'); //判断键名存在
+        $s->count();
+        $s->isEmpty();
+        $s->keys();   //返回所有键名
+        $s->values();  //返回所有键值
+        $s->sortByField('id'); //二维数据排序 默认ASC正序,
+        $s->sortByField('id',"desc"); //desc反序 ASC正序
+        $s->sort();  //以键值排序生成索引数组
+        $s->ksort(); //以键名首字母升序排序
+
+        //可通过getInstance设置数组的名称来获取单例对象
+        $s1 = CHashTable::getInstance("array1");
+        $s2 = CHashTable::getInstance("array1");
+        CDump($s1 === $s2); //将是同一个对象
+
+`
+
 # CDatabase
 `
         
