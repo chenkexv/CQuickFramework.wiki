@@ -808,6 +808,19 @@ FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getI
         CWord::getStringFirstChar("中文字母"); // 返回Z
         CWord::getStringFirstChar("中文字母",true); //返回 ZWZM
 
+        //采用DFA算法 通过词库 检查敏感词
+        $s = CWord::getInstance()
+			->setDictionary(APP_PATH.'/data/sex.txt') //设置词典 词典格式为一行一个
+			->setDictionary(array(APP_PATH.'/data/sex.txt',APP_PATH.'/data/politics.txt'));
+
+        //不设置此方法时 系统自动缓存Redis 第一个参数为false时禁用缓存
+        $s->cache("cacheKey",3600);   
+        $s->clearCache();  //清除已有的redis缓存
+        $s->getHitWord($content);  //返回命中的敏感词数组
+        $s->check($content);  //返回bool是否包含敏感词,true为包含
+        $s->replace($content,"***"); //模糊敏感词
+        $s->mark($content,"<span class='mark'>","</span>"); //标记敏感词
+
         //生成二维平行的树形结构 在名字前进行填充 形成缩进
         $data = array(
                 array('id'=>1,'names'=>'name1','parentId'=>0),
