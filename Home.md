@@ -68,7 +68,9 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
 
 # CHashTable
 面向对象的Map封装
+
 `
+
         $s = new CHashTable();
         $s->set('test',array('k'=>'123321'));
         $s->remove('test');
