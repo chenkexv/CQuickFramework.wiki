@@ -72,6 +72,8 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
 `
 
         $s = new CHashTable();
+        $s = new CHashTable(array(1,2,3,4)); //构造时传入一个数组
+        $s->setData(array(1,2,4,5)); //设置一个数组
         $s->set('test',array('k'=>'123321'));
         $s->remove('test');
         $s->set('test',array('k'=>'123321'));
