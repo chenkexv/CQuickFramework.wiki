@@ -25,6 +25,7 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
         //读取配置项 
         CConfig::getInstance()->load('DB'); 
         CConfig::getInstance()->load('DB.main');
+        CConfig::getInstance()->load('DB.main',"defaultValue"); //获取不到指定配置时返回默认值
         CConfig::getInstance('site')->load('name');
         CConfig::getInstance('site')->set('name',"newVal");
 `
