@@ -587,6 +587,7 @@ RabbitConfig示例
 # CRabbitHelper
 此类用于获取消息队列各类运行信息,如消费速度、生成速度、处理失败速度,便于监控或发现队列异常.
 `
+
         try{
                 $s = CRabbitHelper::getInstance();
                 $r1 = $s->getNodes();
@@ -615,6 +616,7 @@ RabbitConfig示例
                 $r24 = $s->getUnAckNum();
         }catch(CException $e){
         }
+
 
 `
 
