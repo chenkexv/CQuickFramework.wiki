@@ -13,6 +13,15 @@
         php -r "CMyFrameExtension_createProject();";
 
 `
+* 由于框架代码已封装到so库或dll库.此时PHP的开发IDE是无法进行函数自动补全的
+* 执行如下命令 将在当前目录生成框架类目的CQuickFramework.php文件,将此文件放到项目中,IDE即可完成函数补全.
+
+`
+
+        php -r "CMyFrameExtension_dumpClassMapForIDE();";
+
+`
+
 
 # CConfig
 CConfig类用于在php代码中获取application/configs/下定义的配置文件.框架配置文件分为2类,一类位于php.ini中,与框架本身相关.一类位于application/configs/*.php文件中,与程序业务逻辑相关.
