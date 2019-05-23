@@ -38,7 +38,7 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
 * LOAD_PLUGIN : 布尔,为1时将加载插件.
 * AUTO_SESSION : 布尔,自动开启SESSION
 
-更多配置参见附件的代码.
+* 更多配置参见附件的代码.
 
 
 # CDebug
@@ -587,7 +587,7 @@ RabbitConfig示例
 # CRabbitHelper
 此类用于获取消息队列各类运行信息,如消费速度、生成速度、处理失败速度,便于监控或发现队列异常.
 `
-
+        try{
                 $s = CRabbitHelper::getInstance();
                 $r1 = $s->getNodes();
                 $r2 = $s->getNodeInfo('rabbit@127-0-0-1');
@@ -613,6 +613,8 @@ RabbitConfig示例
                 $r22 = $s->getDeliverGetRate();
                 $r23 = $s->getUnAckRate();
                 $r24 = $s->getUnAckNum();
+        }catch(CException $e){
+        }
 
 `
 
