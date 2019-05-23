@@ -304,6 +304,7 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
         $s->toUTF8();   //转为UTF8
         $s->toGBK();   //转为GB2312
         $s->toArray();  //转为逐字数组 如{"我","是","中","国","人"}
+        $s->toString(); //转为字符串
         $s->isUTF8();  //返回布尔,检查是否为UTF8
         $s->isGBK();   
         $s->isSimpleString();
