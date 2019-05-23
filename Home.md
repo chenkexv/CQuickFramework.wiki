@@ -39,6 +39,7 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
 
 更多配置参见附件的代码.
 
+
 # CDebug
 调试器,提供类似XDebug在PHP内的调试功能.
 * 此类记录SQL执行记录和效能可优化SQL语句.
@@ -283,6 +284,40 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
 
 `
 
+# CString
+针对宽字节UTF8中文字符串的封装
+
+`
+        
+        //2种方式构造函数
+        $s = new CString('我是中国人abc');
+        $s = new CString();
+        $s->setData('我是中国人abc');
+        $s->getFirstChar();   //返回第一个中文的首字母
+        $s->getFirstChar(true);  //返回整个字符串的首字母
+        $s->getCharst(); //获取编码方式
+        $s->toAscii();   //转为ascill数据
+        $s->toChar();   //转为字符数组
+        $s->at(2);    //获取指定下标的中文
+        $s->substr(1,4);  //截取中文
+        $s->length();   //获取中文长度
+        $s->toUTF8();   //转为UTF8
+        $s->toGBK();   //转为GB2312
+        $s->toArray();  //转为逐字数组 如{"我","是","中","国","人"}
+        $s->isUTF8();  //返回布尔,检查是否为UTF8
+        $s->isGBK();   
+        $s->isSimpleString();
+        $s->isComplexString();
+        $s->isIp();
+        $s->isUrl();
+        $s->isEmail();
+        $s->isDate();
+        $s->isJson();
+        $s->isPhone();
+        $s->isIDCard();
+        $s->isNumber();
+
+`
 
 # CRoute
 `
