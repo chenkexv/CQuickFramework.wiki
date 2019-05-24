@@ -759,6 +759,24 @@ RabbitConfig示例
     $object->setFilter(IMG_FILTER_BRIGHTNESS)->show();
 `
 
+# CFile
+对文件操作的封装
+`
+
+        $f = new CFile(APP_PATH.'/CQuickFramework.php');
+        $f->getPath();  //获取文件所在目录
+        $f->getFileName();  //获取文件名 
+        $f->getFileType();  //获取文件扩展名
+        $f->readAll();  //将文件读取一个字符串返回
+        $f->append('FDSAFDASFDASFDSFADSAFA'); //在文件后面追加字符串
+        $f->setContent('123321321')->save();  //重设内容并保存
+        $f->copy(APP_PATH.'/test.php');   //将文件复制到目标文件
+        $f->delete();  //删除文件
+        $f->rename(APP_PATH.'/test2.php'); //将文件重命名
+        $f->writeAll('end content'); //以字符串覆盖文件
+
+`
+
 # CFtp
 对FTP函数的封装
 FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getInstance('key')指定使用ftp配置.
