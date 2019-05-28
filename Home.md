@@ -911,6 +911,10 @@ FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getI
         CDate::getTimeareaToSay(time()-86402,time()); //返回 2天2小时
         CDate::getAllDaysInDates('2019-04-03','2019-05-04'); //返回2个日期间所有的天数
         CDate::isWeekend('2019-01-01'); //返回布尔 检查是否为周末
+        CDate::isLeapYear('2019'); //返回布尔 返回是否为闰年
+        CDate::daysInYear('2019'); //返回int 一年中有多少天 365或366
+        CDate::daysInMonth('2019-01'); //返回int 此年份中有多少天 30/31/28/29
+
 
         //获取中文拼音字母
         CWord::getStringFirstChar("中文字母"); // 返回Z
