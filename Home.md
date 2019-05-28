@@ -914,7 +914,7 @@ FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getI
         CDate::isLeapYear('2019'); //返回布尔 返回是否为闰年
         CDate::daysInYear('2019'); //返回int 一年中有多少天 365或366
         CDate::daysInMonth('2019-01'); //返回int 此年份中有多少天 30/31/28/29
-
+        CDate::parseNginxDate('28/May/2019:13:00:00 +0800'); //提取Nginx日志中的日期 返回2019-05-28 13:00:00
 
         //获取中文拼音字母
         CWord::getStringFirstChar("中文字母"); // 返回Z
