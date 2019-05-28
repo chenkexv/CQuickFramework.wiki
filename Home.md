@@ -342,12 +342,14 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
 `
 
 # 模板中封装的方法
+模板中支持smarty常见的所有修饰符、函数.此处仅罗列较之smarty多处的模板方法
 `
 
         CRequest::createUrl(array('c'=>'base','a'=>'welcome','fid'=>1,'tid'=>123,'other'=>'testeste'));
         <{url c=base a=welcome}> 
         <{substr str="12345567" l="3" append="..."}>
         <{showHTML c=$html}>   //显示html内容 不会被转码
+        <{if $date|isWeekend}>周末<{/if}>  //判断日期是否为周末
 `
 
 # 多语言本地化
