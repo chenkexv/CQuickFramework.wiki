@@ -3,14 +3,14 @@
 1. PHP_PATH/bin/phpize
 2. ./configure --with-php-config=PHP_PATH/bin/php-config
 3. make && make install
-4. 编辑php.ini文件加入一行 extension=CMyFrameExtension.so
+4. 编辑php.ini文件加入一行 extension=CQuickFramework.so
 5. 重启php-fpm或http服务
 * 其中PHP_PATH为php可执行文件所在目录
 * 安装完成后,进入你的网站目录运行如下命令,将自动生成文件目录
 
 `
 
-        php -r "CMyFrameExtension_createProject();";
+        php -r "CQF_createProject();";
 
 `
 * 由于框架代码已封装到so库或dll库.此时PHP的开发IDE是无法进行函数自动补全的
@@ -18,15 +18,14 @@
 
 `
 
-        php -r "CMyFrameExtension_dumpClassMapForIDE();";
+        php -r "CQF_dumpClassMapForIDE();";
 
 `
-
 
 # CConfig
 CConfig类用于在php代码中获取application/configs/下定义的配置文件.框架配置文件分为2类,一类位于php.ini中,与框架本身相关.一类位于application/configs/*.php文件中,与程序业务逻辑相关.
 位于php.ini中的预设配置如下:
-* **CMyFrameExtension.open_shell_check=1** 默认为1,为1时框架将对exec、shell_exec之类易被webshell利用的函数进行阻止,当检测到此类函数尝试被调用时,将触发HOOKS_SAFE_STOP钩子,同时检测watch配置文件的notify项,若此项符合配置,系统将发送告警邮件.
+* **CQuickFramework.open_shell_check=1** 默认为1,为1时框架将对exec、shell_exec之类易被webshell利用的函数进行阻止,当检测到此类函数尝试被调用时,将触发HOOKS_SAFE_STOP钩子,同时检测watch配置文件的notify项,若此项符合配置,系统将发送告警邮件.
 
 在程序中获取配置的调用示例
 `
@@ -55,8 +54,8 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
 * 此类记录SQL执行记录和效能可优化SQL语句.
 * 此类亦会从内核中Hooks所有函数执行记录并统计效能记录.
 * 此类可打印框架所有内建类的Map.
-* 开启dumpTrace需增加配置php.ini, CMyFrameExtension.open_trace=1  默认关闭, 为1开启
-* 关闭高危函数检测需要增加配置 CMyFrameExtension.open_shell_check=0 默认开启,为0关闭
+* 开启dumpTrace需增加配置php.ini, CQuickFramework.open_trace=1  默认关闭, 为1开启
+* 关闭高危函数检测需要增加配置 CQuickFramework.open_shell_check=0 默认开启,为0关闭
 
 `
 
@@ -342,14 +341,28 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
 `
 
 # 模板中封装的方法
-模板中支持smarty常见的所有修饰符、函数.此处仅罗列较之smarty多处的模板方法
+模板中支持smarty常见的所有修饰符、函数.此处仅罗列较之smarty框架新增的模板方法
 `
 
-        CRequest::createUrl(array('c'=>'base','a'=>'welcome','fid'=>1,'tid'=>123,'other'=>'testeste'));
-        <{url c=base a=welcome}> 
-        <{substr str="12345567" l="3" append="..."}>
+        
+        //创建URL 等同后端CRequest::createUrl() 
+        <{url c=base a=welcome params1=1 params2=2 page=1}> 
+
+        //字符串处理
+        <{substr str="12345567" l="3" append="..."}> //中文截取
         <{showHTML c=$html}>   //显示html内容 不会被转码
+
+        //快捷判断
         <{if $date|isWeekend}>周末<{/if}>  //判断日期是否为周末
+        <{if '13800138000'|isPhone}><p>isPhone</p><{/if}>
+        <{if '2019-05-02'|isWeekend}><p>isWeekend</p><{/if}>
+        <{if 'test@qq.com'|isEmail}><p>isEmail</p><{/if}>  //判断strlen是否大于0
+        <{if 'https://www.baidu.com'|isUrl}><p>isUrl</p><{/if}>
+        <{if $year|isLeapYear}><p>isLeapYear</p><{/if}>
+
+        //判断配置文件
+        <{if CConfig::getInstance()->load("debug") == true}>is open debug<{/if}>
+
 `
 
 # 多语言本地化
@@ -631,6 +644,57 @@ RabbitConfig示例
 
 `
 
+# CHttp
+发送HTTP请求封装,此类在CResponse中也有实现
+
+`
+
+    try{
+
+        //静态方法快捷调用
+        $content = CHttp::sendHttpRequest('https://www.baidu.com',array('id'=>1),'GET',array('User-Agent:iPhone'),5);
+
+        //获取单列对象 可以给对象定义名字 相同的名字将取到同一个对象
+        $content = CHttp::getInstance('objectName');
+        $content = CHttp::getInstance('objectName')
+                       ->setUesrAgentAndroid()  //设置UA头为Android
+                       ->setUesrAgentiPhone()
+                       ->setUesrAgentiPad()
+                       ->setUesrAgentChrome()
+                       ->setUesrAgentFireFox()
+                       ->setMethod("POST")
+                       ->setCertificate(APP_PATH.'/data/ssl/site.crt') //设置验证CA证书 默认不验证
+                       ->fllowRedirect(true) //是否跟进重定向 默认为true跟进
+                       ->setParams(array('page'=>1)) //设置请求参数 支持数组
+                       ->setParams("page=1&start=20") //设置请求参数 支持标准参数拼接
+                       ->setCookie('PHPSESSID=sessionId')
+                       ->setCookie(array('TID=1','FID=2'))
+                       ->setHeader('X-CODE-FROM:URLENCODE')
+                       ->setHeader(array('PowerBy:CQuickFramework','X-VIA:Support 4.0.1'))
+                       ->setUrl('http://www.baidu.com?keyword=123321')
+                       ->setTimeout(3)
+                       ->send();
+
+        $content->isSuccess();   //返回bool 表示是否请求成功
+        $content->getContent();    //返回网页内容
+        $content->getHttpCode();   //httpcode
+        $content->getCastInfo();   //执行信息
+        $content->getNamelookTime();   //域名解析时间
+        $content->getTotalTime();  //总耗时
+        $content->getRedirect();  //重定向日志
+        $content->getPrimaryIp();  //获取请求的服务器IP
+        $content->getConnectTime();  //获取链接时间
+        $content->getContentType();  //获取返回的页面类型 如text/html
+        $content->getRequestHeader(true);  //获取原始的请求头,传入true返回raw值,不传返回解析后的数组
+        $content->getResponseHeader(true);  //获取原始的响应头,传入true返回raw值,不传返回解析后的数组
+
+    }catch(CHttpException $e){
+        //引发的异常
+    }
+
+`
+
+
 # CConsumer
 
 * 消费者对象目前支持后端的队列有RabbitMQ、Redis的List结构.
@@ -861,7 +925,7 @@ FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getI
         CValidate::checkMustKeys(array("id"=>1,'name'=>"name"),array("id")); //检查数据是否必有后面的键
 `
 
-# CLog、CSession、CCookie、CResponse、CArrayHelper、CEncrypt、CSmtp、CPagination、CApplication、CHash、CDate、CWord、CTree
+# CLog、CSession、CCookie、CResponse、CArrayHelper、CEncrypt、CSmtp、CPagination、CApplication、CHash、CDate、CWord、CTree、CSecurityCode
 
 `
 
@@ -916,6 +980,10 @@ FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getI
         CDate::daysInMonth('2019-01'); //返回int 此年份中有多少天 30/31/28/29
         CDate::parseNginxDate('28/May/2019:13:00:00 +0800'); //提取Nginx日志中的日期 返回2019-05-28 13:00:00
 
+        //图形验证码
+        CSecurityCode::entry(); //展示一张验证码
+        CSecurityCode::check('ABCDEF'); //传入玩家输入的验证码 返回是否布尔 是否匹配
+
         //获取中文拼音字母
         CWord::getStringFirstChar("中文字母"); // 返回Z
         CWord::getStringFirstChar("中文字母",true); //返回 ZWZM
@@ -953,6 +1021,11 @@ FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getI
                 'children_key' => 'children'  //子节点数目的键名  默认children
         ));
 `
+
+# CController、CCrontabController
+控制器基类、所有控制器应继承CController.CCtrontabController是框架实现的基类,亦由CController派生.
+*  执行crontab任务的类可继承 CCtrontabController 将自动设置内存限制、超时、仅可cli模式.
+
 
 # CGuardController
 此控制依照/application/configs/watch.php配置文件 进行守护检测,当发现telnet不同、或进程意外结束后,重启此进程.
