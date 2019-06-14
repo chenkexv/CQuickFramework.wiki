@@ -155,6 +155,7 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
         $findObject = CDatabase::getInstance() 
                             ->select() 
                             ->from('users')) 
+                            ->cache("userCache",86400) //设置缓存 优先读取缓存 在miss后读取数据库并写入缓存 缓存时间默认3600
                             ->where('id','=',1) 
                             ->execute(); 
          
