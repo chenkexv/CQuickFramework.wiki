@@ -1078,7 +1078,6 @@ FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getI
 
 `
 
-<?php
 
     CMicroServer::getInstance()->bind('127.0.0.1',82)->onRequest(function(){
 
@@ -1095,6 +1094,7 @@ FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getI
         //CRedis::getInstance()->rpush('test','messageContent');
         //CView::factory('CQuickTemplate')->display('base/index.html');
     })->listen();
+
 
 `
 
