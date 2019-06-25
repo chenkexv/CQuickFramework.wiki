@@ -1074,10 +1074,9 @@ FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getI
 
 # CMicroServer
 框架提供一个基于epoll的HTTP服务器
-* 适用于快速的入队列场景或微型服务
-* 此方法是一种更接近nodeJS的使用方法
-* 假设定义 http.php 文件,代码如下文 于cli命令行执行 php http.php ,即可开启http服务器并监听对应端口
-* 所此文件位于框架结构的路径下,则可以直接调用 CDatabase、CConfig等内建方法,等同在控制器中.
+* 适用于快速的入队列场景或微型服务、是一种更接近nodeJS的使用方法
+* 定义 http.php 文件,代码如下文 cli命令行执行 php http.php ,即可开启http服务器并监听对应端口
+* 若此文件位于框架结构的路径下,则可直接调用CDatabase、CConfig等方法,等同在控制器中.
 
 `
 
