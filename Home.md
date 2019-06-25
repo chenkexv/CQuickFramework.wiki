@@ -1072,6 +1072,34 @@ FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getI
     );
 `
 
+# CMicroServer
+框架提供一个基于epoll的HTTP服务器
+* 适用于快速的入队列场景或微型服务
+
+`
+
+<?php
+
+CMicroServer::getInstance()->bind('127.0.0.1',82)->onRequest(function(){
+
+    //所有请求均为触发onRequest回调函数 
+    //可在此处通过判断 CRequest::getPath() 来进行不同逻辑或世界 onRoute()回调方法
+    if(CRequest::getPath() == "/test/pushQueue"){
+        CRabbit::getInstance()->getExchange('testExchange')->get('route1','queue1',true); 
+    }
+
+})->onRoute('/',function(){
+
+    //当请求的URL路径为 / 时触发此函数
+    //$data = CRabbit::getInstance()->getExchange('testExchange')->publish('route1','messageContent');
+    //CRedis::getInstance()->rpush('test','messageContent');
+    //CView::factory('CQuickTemplate')->display('base/index.html');
+
+
+})->listen();
+
+`
+
 # 主配置文件模板
 
 `
