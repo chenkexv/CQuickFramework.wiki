@@ -6,6 +6,9 @@
 4. 编辑php.ini文件加入一行 extension=CQuickFramework.so
 5. 重启php-fpm或http服务
 * 其中PHP_PATH为php可执行文件所在目录
+
+其他编译选项
+
 * 安装完成后,进入你的网站目录运行如下命令,将自动生成文件目录
 
 `
