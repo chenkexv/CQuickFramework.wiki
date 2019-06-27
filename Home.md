@@ -7,7 +7,7 @@
 5. 重启php-fpm或http服务
 6. PS.其中PHP_PATH为php可执行文件所在目录
 
-* 其他可选编译选项
+* 其他可选编译项
 1. --enable-qrcode 启用二维码生成库,启用后会依赖本地libqrencode库.
 
 
