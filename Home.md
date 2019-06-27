@@ -1,14 +1,14 @@
 # 安装方法
 * 常规编译步骤
-1. PHP_PATH/bin/phpize
-2. ./configure --with-php-config=PHP_PATH/bin/php-config
-3. make && make install
-4. 编辑php.ini文件加入一行 extension=CQuickFramework.so
-5. 重启php-fpm或http服务
-6. PS.其中PHP_PATH为php可执行文件所在目录
+    1. PHP_PATH/bin/phpize
+    2. ./configure --with-php-config=PHP_PATH/bin/php-config
+    3. make && make install
+    4. 编辑php.ini文件加入一行 extension=CQuickFramework.so
+    5. 重启php-fpm或http服务
+    6. PS.其中PHP_PATH为php可执行文件所在目录
 
 * 其他可选编译项
-1. --enable-qrcode 启用二维码生成库,启用后会依赖本地libqrencode库.
+    1. --enable-qrcode 启用二维码生成库,启用后会依赖本地libqrencode库.
 
 
 <br><br><br>
@@ -20,8 +20,8 @@
 
 `
 * IDE函数补全
-1. 由于框架代码已封装到so库或dll库.此时PHP的开发IDE是无法进行函数自动补全的
-2. 执行如下命令 将在当前目录生成框架类目的CQuickFramework.php文件,将此文件放到项目中,IDE即可完成函数补全.
+    1. 由于框架代码已封装到so库或dll库.此时PHP的开发IDE是无法进行函数自动补全的
+    2. 执行如下命令 将在当前目录生成框架类目的CQuickFramework.php文件,将此文件放到项目中,IDE即可完成函数补全.
 
 `
 
