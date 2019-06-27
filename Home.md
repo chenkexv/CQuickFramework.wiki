@@ -802,6 +802,29 @@ RabbitConfig示例
     $object->setFilter(IMG_FILTER_BRIGHTNESS)->show();
 `
 
+# CQrcode
+二维码生成库,需编译时添加 --enable-qrcode 此类才会被注册
+`
+        //带名字的单列对象
+        CQrcode::getInstance();
+        CQrcode::getInstance("myName");
+
+        //发送图片响应头 展示二维码图片
+        //size为图片大小 为1-10的数字 建议为6
+        CQrcode::getInstance()->setContent('http://www.baidu.com')->create($size)->show();
+
+        //创建二维码后 返回图片路径
+        //$useAbsolutePath 默认为0 返回图片相对路径 为1时返回绝对路径
+        CQrcode::getInstance()->setContent('http://www.baidu.com')->create($size)->getFilePath($useAbsolutePath);
+
+        //二维码中间添加logo
+        CQrcode::getInstance()
+                ->setContent('http://www.baidu.com')
+                ->setIcon(APP_PATH."/data/logo.png")
+                ->setIcon(APP_PATH."/data/logo.png",$iconsize) //iconsize 默认为50px
+                ->create($size)->show();
+`
+
 # CFile
 对文件操作的封装
 `
