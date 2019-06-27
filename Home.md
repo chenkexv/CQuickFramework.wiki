@@ -19,7 +19,7 @@
         php -r "CQF_createProject();";
 
 `
-* IDE函数补全
+* IDE函数补全<br>
 由于框架代码已封装到so库或dll库.此时PHP的开发IDE是无法进行函数自动补全的,执行如下命令 将在当前目录生成框架类目的CQuickFramework.php文件,将此文件放到项目中,IDE即可完成函数补全.
 
 `
