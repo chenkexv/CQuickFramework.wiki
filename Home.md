@@ -817,7 +817,8 @@ RabbitConfig示例
 
         //创建二维码后 返回图片路径
         //$useAbsolutePath 默认为0 返回图片相对路径 为1时返回绝对路径
-        CQrcode::getInstance()->setContent('http://www.baidu.com')->create($size)->getFilePath($useAbsolutePath);
+        CQrcode::getInstance()->setContent('http://www.baidu.com')
+                ->create($size)->getFilePath($useAbsolutePath);
 
         //二维码中间添加logo
         CQrcode::getInstance()
