@@ -1,5 +1,5 @@
 # 安装方法
-* 常规编译
+* 常规编译步骤
 1. PHP_PATH/bin/phpize
 2. ./configure --with-php-config=PHP_PATH/bin/php-config
 3. make && make install
