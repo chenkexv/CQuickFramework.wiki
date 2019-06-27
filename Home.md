@@ -804,7 +804,9 @@ RabbitConfig示例
 
 # CQrcode
 二维码生成库,需编译时添加 --enable-qrcode 此类才会被注册
+
 `
+
         //带名字的单列对象
         CQrcode::getInstance();
         CQrcode::getInstance("myName");
