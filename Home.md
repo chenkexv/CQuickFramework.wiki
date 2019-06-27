@@ -1,5 +1,5 @@
-# 框架安装
-* 安装方法跟其他扩展一样
+# 安装方法
+* 常规编译
 1. PHP_PATH/bin/phpize
 2. ./configure --with-php-config=PHP_PATH/bin/php-config
 3. make && make install
