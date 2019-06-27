@@ -4,7 +4,8 @@
 2. ./configure --with-php-config=PHP_PATH/bin/php-config
 3. make && make install
 4. 编辑php.ini文件加入一行 extension=CQuickFramework.so
-5. 重启php-fpm或http服务<br>
+5. 重启php-fpm或http服务
+<br><br>
 PS. 其中PHP_PATH为php可执行文件所在目录
 
 其他可选编译选项
