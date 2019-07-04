@@ -52,6 +52,25 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
         CDebug::dumpTrace();           //以HTML输出函数调用类库和效能 cli下无效,仅当当前请求IP符合DEBUG_IP白名单时记录
 `
 
+# Exception
+* CException	异常基类,该类继承Exception,所有框架异常类均有此类派生.
+* CPluginException	注册Hooks、调用Hooks及插件相关错误将引发此异常.
+* CacheException	Memcached相关错误将引发此异常
+* CRedisException	操作Redis发生错误时将引发此异常.
+* CClassNotFoundException	无法找到对象时将引发此异常.
+* CDbException	DB操作做任何语法或者类型都将引发该异常.
+* CModelException	使用CModel类时可能引发此异常.
+* CRouteException	对系统路由对象进行操作可能引发此异常.
+* CSessionCookieException	操作由框架提供的CSession对象时可能引发该异常.
+* CViewException	操作视图对象时可能引发该异常.
+* CShellException	执行进程守护时可能引发此异常.
+* CHttpException	发送HTTP请求时候可能引发此异常.
+* CMailException	处理邮件发送时可能引发此异常.
+* CQueueException	使用消息队列时可能引发此异常.
+* CMicroServerException  使用框架提供的web微服务时可能引发此异常.
+* CRejectException   使用线程池拒绝策略设POOL_REJECT_THROWEXCEPTION时引发此异常.
+
+
 # CDatabase
 `
         
@@ -507,24 +526,6 @@ CRequest、CResponse两个内建对象默认会被注入到CDiContainer容器
         $this->di->singleton('CLog','CLog\'s Params'); 
         $this->di->del('CLog');    
 `
-
-# Exception
-* CException	异常基类,该类继承Exception,所有框架异常类均有此类派生.
-* CPluginException	注册Hooks、调用Hooks及插件相关错误将引发此异常.
-* CacheException	Memcached相关错误将引发此异常
-* CRedisException	操作Redis发生错误时将引发此异常.
-* CClassNotFoundException	无法找到对象时将引发此异常.
-* CDbException	DB操作做任何语法或者类型都将引发该异常.
-* CModelException	使用CModel类时可能引发此异常.
-* CRouteException	对系统路由对象进行操作可能引发此异常.
-* CSessionCookieException	操作由框架提供的CSession对象时可能引发该异常.
-* CViewException	操作视图对象时可能引发该异常.
-* CShellException	执行进程守护时可能引发此异常.
-* CHttpException	发送HTTP请求时候可能引发此异常.
-* CMailException	处理邮件发送时可能引发此异常.
-* CQueueException	使用消息队列时可能引发此异常.
-* CMicroServerException  使用框架提供的web微服务时可能引发此异常.
-* CRejectException   使用线程池拒绝策略设POOL_REJECT_THROWEXCEPTION时引发此异常.
 
 # CWather
 
