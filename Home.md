@@ -523,6 +523,8 @@ CRequest、CResponse两个内建对象默认会被注入到CDiContainer容器
 * CHttpException	发送HTTP请求时候可能引发此异常.
 * CMailException	处理邮件发送时可能引发此异常.
 * CQueueException	使用消息队列时可能引发此异常.
+* CMicroServerException  使用框架提供的web微服务时可能引发此异常.
+* CRejectException   使用线程池拒绝策略设POOL_REJECT_THROWEXCEPTION时引发此异常.
 
 # CWather
 
