@@ -70,6 +70,77 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
 * CMicroServerException  使用框架提供的web微服务时可能引发此异常.
 * CRejectException   使用线程池拒绝策略设POOL_REJECT_THROWEXCEPTION时引发此异常.
 
+# CHashTable
+面向对象的Map封装
+
+`
+
+        $s = new CHashTable();
+        $s = new CHashTable(array(1,2,3,4)); //构造时传入一个数组
+        $s->setData(array(1,2,4,5)); //设置一个数组
+        $s->set('test',array('k'=>'123321'));
+        $s->remove('test');
+        $s->set('test',array('k'=>'123321'));
+        $s->get("test.k"); //支持以.的形式直接获取多维数组的子健值
+        $s->clear();
+        $s->set(0,array('id'=>1));
+        $s->toString();  //转为符合http协议的参数字符串如 k1=v1&k2=v2
+        $s->toJson();
+        $s->toArray();
+        $s->toSerialize();
+        $s->contains(1);  //判断是否包含值为1的数据
+        $s->exist('1'); //判断键名存在
+        $s->count();
+        $s->isEmpty();
+        $s->keys();   //返回所有键名
+        $s->values();  //返回所有键值
+        $s->sortByField('id'); //二维数据排序 默认ASC正序,
+        $s->sortByField('id',"desc"); //desc反序 ASC正序
+        $s->sort();  //以键值排序生成索引数组
+        $s->ksort(); //以键名首字母升序排序
+
+        //可通过getInstance设置数组的名称来获取单例对象
+        $s1 = CHashTable::getInstance("array1");
+        $s2 = CHashTable::getInstance("array1");
+        CDump($s1 === $s2); //将是同一个对象
+
+`
+
+# CString
+针对宽字节UTF8中文字符串的封装
+
+`
+        
+        //2种方式构造函数
+        $s = new CString('我是中国人abc');
+        $s = new CString();
+        $s->setData('我是中国人abc');
+        $s->getFirstChar();   //返回第一个中文的首字母
+        $s->getFirstChar(true);  //返回整个字符串的首字母
+        $s->getCharst(); //获取编码方式
+        $s->toAscii();   //转为ascill数据
+        $s->toChar();   //转为字符数组
+        $s->at(2);    //获取指定下标的中文
+        $s->substr(1,4);  //截取中文
+        $s->length();   //获取中文长度
+        $s->toUTF8();   //转为UTF8
+        $s->toGBK();   //转为GB2312
+        $s->toArray();  //转为逐字数组 如{"我","是","中","国","人"}
+        $s->toString(); //转为字符串
+        $s->isUTF8();  //返回布尔,检查是否为UTF8
+        $s->isGBK();   
+        $s->isSimpleString();
+        $s->isComplexString();
+        $s->isIp();
+        $s->isUrl();
+        $s->isEmail();
+        $s->isDate();
+        $s->isJson();
+        $s->isPhone();
+        $s->isIDCard();
+        $s->isNumber();
+
+`
 
 # CDatabase
 `
@@ -251,78 +322,6 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
         $runObject->bindParam(2,$name,PDO::PARAM_STR); 
         $dataObject = $runObject->execute(); 
         $data = $dataObject->fetch(); 
-`
-
-# CHashTable
-面向对象的Map封装
-
-`
-
-        $s = new CHashTable();
-        $s = new CHashTable(array(1,2,3,4)); //构造时传入一个数组
-        $s->setData(array(1,2,4,5)); //设置一个数组
-        $s->set('test',array('k'=>'123321'));
-        $s->remove('test');
-        $s->set('test',array('k'=>'123321'));
-        $s->get("test.k"); //支持以.的形式直接获取多维数组的子健值
-        $s->clear();
-        $s->set(0,array('id'=>1));
-        $s->toString();  //转为符合http协议的参数字符串如 k1=v1&k2=v2
-        $s->toJson();
-        $s->toArray();
-        $s->toSerialize();
-        $s->contains(1);  //判断是否包含值为1的数据
-        $s->exist('1'); //判断键名存在
-        $s->count();
-        $s->isEmpty();
-        $s->keys();   //返回所有键名
-        $s->values();  //返回所有键值
-        $s->sortByField('id'); //二维数据排序 默认ASC正序,
-        $s->sortByField('id',"desc"); //desc反序 ASC正序
-        $s->sort();  //以键值排序生成索引数组
-        $s->ksort(); //以键名首字母升序排序
-
-        //可通过getInstance设置数组的名称来获取单例对象
-        $s1 = CHashTable::getInstance("array1");
-        $s2 = CHashTable::getInstance("array1");
-        CDump($s1 === $s2); //将是同一个对象
-
-`
-
-# CString
-针对宽字节UTF8中文字符串的封装
-
-`
-        
-        //2种方式构造函数
-        $s = new CString('我是中国人abc');
-        $s = new CString();
-        $s->setData('我是中国人abc');
-        $s->getFirstChar();   //返回第一个中文的首字母
-        $s->getFirstChar(true);  //返回整个字符串的首字母
-        $s->getCharst(); //获取编码方式
-        $s->toAscii();   //转为ascill数据
-        $s->toChar();   //转为字符数组
-        $s->at(2);    //获取指定下标的中文
-        $s->substr(1,4);  //截取中文
-        $s->length();   //获取中文长度
-        $s->toUTF8();   //转为UTF8
-        $s->toGBK();   //转为GB2312
-        $s->toArray();  //转为逐字数组 如{"我","是","中","国","人"}
-        $s->toString(); //转为字符串
-        $s->isUTF8();  //返回布尔,检查是否为UTF8
-        $s->isGBK();   
-        $s->isSimpleString();
-        $s->isComplexString();
-        $s->isIp();
-        $s->isUrl();
-        $s->isEmail();
-        $s->isDate();
-        $s->isJson();
-        $s->isPhone();
-        $s->isIDCard();
-        $s->isNumber();
-
 `
 
 # CRoute
