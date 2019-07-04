@@ -681,56 +681,56 @@ HTTP发送线程池,此类仅在cli模式时会被注册.CHttpPool是线程安�
 
 `
 
-    //线程池接受CHttp对象 故在发送前先创建对象
-    //此类的创建参见CHttp章节的说明
-    $request = new CHttp();
-    $request->setMethod('GET');
-    $request->setParams('{"name":"testParams"}');
-    $request->setUrl('https://www.baidu.com?keyword=123321');
-    $request->setHeader('Cache-Control:max-age=0');
-    $request->setCookie('username=sessionId');
+        //线程池接受CHttp对象 故在发送前先创建对象
+        //此类的创建参见CHttp章节的说明
+        $request = new CHttp();
+        $request->setMethod('GET');
+        $request->setParams('{"name":"testParams"}');
+        $request->setUrl('https://www.baidu.com?keyword=123321');
+        $request->setHeader('Cache-Control:max-age=0');
+        $request->setCookie('username=sessionId');
 
-    //获取线程池对象 两种方法均可
-    $pool = CHttpPool::getInstance();
-    $pool = new CHttpPool();
+        //获取线程池对象 两种方法均可
+        $pool = CHttpPool::getInstance();
+        $pool = new CHttpPool();
 
-    //设置线程池
-    $pool->setThreadMaxNum(100);  //设置最大线程数,默认50
-    $pool->setRejectedTaskNum(100000); //设置列队最大容量,超过后触发拒绝策略,默认10000
+        //设置线程池
+        $pool->setThreadMaxNum(100);  //设置最大线程数,默认50
+        $pool->setRejectedTaskNum(100000); //设置列队最大容量,超过后触发拒绝策略,默认10000
     
-    //拒绝策略,枚举POOL_REJECT_WAIT、POOL_REJECT_THROWEXCEPTION、POOL_REJECT_DISCARD
-    //默认为POOL_REJECT_WAIT
-    //POOL_REJECT_WAIT 当触发拒绝时 阻塞程序,直至队列可加入后将任务加入队列并返回
-    //POOL_REJECT_THROWEXCEPTION 抛出异常,可捕获异常后,调用getPoolStatus判断可加入后再次加入
-    //POOL_REJECT_DISCARD 直接丢弃
-    $pool->setRejectedPolicy(POOL_REJECT_WAIT); 
+        //拒绝策略,枚举POOL_REJECT_WAIT、POOL_REJECT_THROWEXCEPTION、POOL_REJECT_DISCARD
+        //默认为POOL_REJECT_WAIT
+        //POOL_REJECT_WAIT 当触发拒绝时 阻塞程序,直至队列可加入后将任务加入队列并返回
+        //POOL_REJECT_THROWEXCEPTION 抛出异常,可捕获异常后,调用getPoolStatus判断可加入后再次加入
+        //POOL_REJECT_DISCARD 直接丢弃
+        $pool->setRejectedPolicy(POOL_REJECT_WAIT); 
 
-    //将执行结果写入redis的httpRedis键 将读取默认redis配置并使用rpush写入
-    //以json写入,其中网页返回内容被编码成base64
-    $pool->setResultToRedis("httpResult");
+        //将执行结果写入redis的httpRedis键 将读取默认redis配置并使用rpush写入
+        //以json写入,其中网页返回内容被编码成base64
+        $pool->setResultToRedis("httpResult");
 
-    //将执行结果写入logs/userlog/201901/httpLogs.log文件
-    $pool->setResultToFile("httpLogs");
+        //将执行结果写入logs/userlog/201901/httpLogs.log文件
+        $pool->setResultToFile("httpLogs");
 
-    //加入线程池
-    //taskKey可以自定 以便在回调中确定当前回调数据的身份
-    //返回加入状态  拒绝策略为丢弃时返回false
-    $status = $pool->add("taskKey",$request);
+        //加入线程池
+        //taskKey可以自定 以便在回调中确定当前回调数据的身份
+        //返回加入状态  拒绝策略为丢弃时返回false
+        $status = $pool->add("taskKey",$request);
 
-    //调用示例
-    $pool = CDatabase::getInstance()
+        //调用示例
+        $pool = CDatabase::getInstance()
                         ->setRejectedTaskNum(100000)
                         ->setRejectedPolicy(POOL_REJECT_WAIT)
                         ->setResultToRedis("httpPoolResultList");
 
-    for($i = 0;$i <= 5000 ;$i++){
-        try{
-            $status = $pool->add($i,$request);
-        }catch(CRejectException $e){
-            $poolStatus = $pool->getPoolStatus();
-            $nowTask = $poolStatus["taskNum"];
+        for($i = 0;$i <= 5000 ;$i++){
+            try{
+                $status = $pool->add($i,$request);
+            }catch(CRejectException $e){
+                $poolStatus = $pool->getPoolStatus();
+                $nowTask = $poolStatus["taskNum"];
+            }
         }
-    }
 
 `
 
