@@ -70,6 +70,43 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
 * CMicroServerException  使用框架提供的web微服务时可能引发此异常.
 * CRejectException   使用线程池拒绝策略设POOL_REJECT_THROWEXCEPTION时引发此异常.
 
+# CHOOKS
+* HOOKS_ROUTE_START路由开始前触发
+* HOOKS_ROUTE_END路由结束后触发
+* HOOKS_ROUTE_ERROR找不到指定路由时触发
+* HOOKS_CONTROLLER_INIT控制器初始化完成后触发
+* HOOKS_ACTION_INIT执行方法完成后触发
+* HOOKS_EXECUTE_BEFORE执行DB操作前触发
+* HOOKS_EXECUTE_END执行DB操作后触发
+* HOOKS_EXECUTE_ERROR发生DB错误时触发
+* HOOKS_ERROR_HAPPEN系统发生错误时触发
+* HOOKS_EXCEPTION_HAPPEN系统发生异常时触发
+* HOOKS_SYSTEM_SHUTDOWN请求被卸载时触发
+* HOOKS_CACHE_SET设置缓存前触发
+* HOOKS_CACHE_GET获取缓存前触发
+* HOOKS_LOADER_START自动加载器初始化时触发
+* HOOKS_VIEW_GET获取视图前触发
+* HOOKS_VIEW_SHOW驱动呈现视图前触发
+* HOOKS_URL_CREATE创建URL前触发
+* HOOKS_MONITOR_END CGuardController在获取到硬件信息后触发,用于获取硬件信息
+* HOOKS_MAIL_BEFORE CGuardController在发送告警邮件前触发,用以设置邮件模板
+* HOOKS_SAFE_STOP 系统检测到webshell函数尝试执行时触发此钩子,用以安全监控.函数列表如下
+* HOOKS_BASH_BEFORE 系统执行bash命令前触发,传入准备执行的命令
+* HOOKS_BASH_END 系统执行bash命令完成后触发,传入执行的命令和响应的结果
+
+备注:
+系统禁止的函数 exec,passthru,phpinfo,popen,proc_open,shell_exec,system,parse_ini_file,show_source,assert,pcntl_exec,proc_get_status,dl,putenv
+
+其他函数
+`
+
+        $pluginListFail = CHooks::getPluginLoadFail();
+        $pluginListSuccess = CHooks::getPluginLoadSuccess();
+
+        //布置一个钩子 调用此方法将会触发所有注册到"MY_HOOKS_NAME"的组件方法,并传递可变参数
+        CHooks::callHooks("MY_HOOKS_NAME","params1","params2",...); 
+`
+
 # CHashTable
 面向对象的Map封装
 
@@ -459,43 +496,6 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
             } 
             return true; 
         }
-`
-
-# CHOOKS
-* HOOKS_ROUTE_START路由开始前触发
-* HOOKS_ROUTE_END路由结束后触发
-* HOOKS_ROUTE_ERROR找不到指定路由时触发
-* HOOKS_CONTROLLER_INIT控制器初始化完成后触发
-* HOOKS_ACTION_INIT执行方法完成后触发
-* HOOKS_EXECUTE_BEFORE执行DB操作前触发
-* HOOKS_EXECUTE_END执行DB操作后触发
-* HOOKS_EXECUTE_ERROR发生DB错误时触发
-* HOOKS_ERROR_HAPPEN系统发生错误时触发
-* HOOKS_EXCEPTION_HAPPEN系统发生异常时触发
-* HOOKS_SYSTEM_SHUTDOWN请求被卸载时触发
-* HOOKS_CACHE_SET设置缓存前触发
-* HOOKS_CACHE_GET获取缓存前触发
-* HOOKS_LOADER_START自动加载器初始化时触发
-* HOOKS_VIEW_GET获取视图前触发
-* HOOKS_VIEW_SHOW驱动呈现视图前触发
-* HOOKS_URL_CREATE创建URL前触发
-* HOOKS_MONITOR_END CGuardController在获取到硬件信息后触发,用于获取硬件信息
-* HOOKS_MAIL_BEFORE CGuardController在发送告警邮件前触发,用以设置邮件模板
-* HOOKS_SAFE_STOP 系统检测到webshell函数尝试执行时触发此钩子,用以安全监控.函数列表如下
-* HOOKS_BASH_BEFORE 系统执行bash命令前触发,传入准备执行的命令
-* HOOKS_BASH_END 系统执行bash命令完成后触发,传入执行的命令和响应的结果
-
-备注:
-系统禁止的函数 exec,passthru,phpinfo,popen,proc_open,shell_exec,system,parse_ini_file,show_source,assert,pcntl_exec,proc_get_status,dl,putenv
-
-其他函数
-`
-
-        $pluginListFail = CHooks::getPluginLoadFail();
-        $pluginListSuccess = CHooks::getPluginLoadSuccess();
-
-        //布置一个钩子 调用此方法将会触发所有注册到"MY_HOOKS_NAME"的组件方法,并传递可变参数
-        CHooks::callHooks("MY_HOOKS_NAME","params1","params2",...); 
 `
 
 # CDiContainer
