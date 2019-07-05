@@ -715,7 +715,7 @@ HTTP发送线程池,此类仅在cli模式时被注册.CHttpPool是线程安全�
         //加入线程池
         //taskKey可以自定 以便在回调中确定当前回调数据的身份
         //返回加入状态  拒绝策略为丢弃时返回false
-        $status = $pool->add("taskKey",$request);
+        $status = $pool->add($request,"otherParams");
 
         //调用示例
         $pool = CDatabase::getInstance()
@@ -725,7 +725,7 @@ HTTP发送线程池,此类仅在cli模式时被注册.CHttpPool是线程安全�
 
         for($i = 0;$i <= 5000 ;$i++){
             try{
-                $status = $pool->add($i,$request);
+                $status = $pool->add($request,"params:".$i);
             }catch(CRejectException $e){
                 $poolStatus = $pool->getPoolStatus();
                 $nowTask = $poolStatus["taskNum"];
