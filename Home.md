@@ -677,7 +677,7 @@ RabbitConfig示例
 HTTP发送线程池,此类仅在cli模式时被注册.CHttpPool是线程安全的,不论php为NTS或ZTS均可运行.
 * 所有添加进线程池的任务会放入一个链表之中,线程依次读取,当链表堆积时会触发拒绝策略.
 * 拒绝策略有3种,1阻塞并直到队列达到可写入状态后返回,2抛出异常,3丢弃.
-* 任务执行完毕后,执行结果可选择写入文件或Redis.不直接回调到PHP代码中是为了兼容NTS版本的PHP.
+* 任务执行完毕后,执行结果可选择写入文件或Redis或触发回调函数,触发回调函数依赖Redis.
 
 `
 
@@ -709,6 +709,13 @@ HTTP发送线程池,此类仅在cli模式时被注册.CHttpPool是线程安全�
         //以json写入,其中网页返回内容被编码成base64
         $pool->setResultToRedis("httpResult");
 
+        //设置回调函数
+        //执行完成后将触发base类中的callbackFunc方法
+        //回调函数的触发是依赖Redis的,若无法链接redis 注册回调会抛出异常
+        //若回调函数处理缓慢 同样会触发拒绝策略
+        //响应会以一个数组传入到callbackFunc函数中
+        $pool->registerCallback("base::callbackFunc");
+
         //将执行结果写入logs/userlog/201901/httpLogs.log文件
         $pool->setResultToFile("httpLogs");
 
@@ -721,6 +728,7 @@ HTTP发送线程池,此类仅在cli模式时被注册.CHttpPool是线程安全�
         $pool = CDatabase::getInstance()
                         ->setRejectedTaskNum(100000)
                         ->setRejectedPolicy(POOL_REJECT_WAIT)
+                        ->registerCallback("base::callback")
                         ->setResultToRedis("httpPoolResultList");
 
         for($i = 0;$i <= 5000 ;$i++){
