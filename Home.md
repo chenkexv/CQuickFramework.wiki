@@ -54,6 +54,7 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
 
 # Exception
 * CException	异常基类,该类继承Exception,所有框架异常类均有此类派生.
+* CIOException    IO异常,在读取文件、读取网络套接字等情况时可能引发此异常
 * CPluginException	注册Hooks、调用Hooks及插件相关错误将引发此异常.
 * CacheException	Memcached相关错误将引发此异常
 * CRedisException	操作Redis发生错误时将引发此异常.
