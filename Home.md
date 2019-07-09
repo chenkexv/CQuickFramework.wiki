@@ -1041,6 +1041,7 @@ FTP的配置信息读取main配置文件的ftp键.默认取ftp.main可通过getI
         CApplication::setTimeLimit(0); 
         CApplication::setTimeLimit(30);    //最大执行30秒 
         CApplication::setMemoryLimit('1024M'); //最大可用内存1024M 
+        CApplication::setDaemon(); //设定程序以守护进程运行,即脱离当前用户状态和控制,类似nohup
         CApplication::setBootParams(array('DB'=>array()));     //设置启动参数 
         CApplication::runBash('ls /data');   //调用此函数必然生成一条位于logs/safe/runBash.log下的日志记录
 
