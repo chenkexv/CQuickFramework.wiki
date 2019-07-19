@@ -696,7 +696,7 @@ RabbitConfig示例
         while(1){
             try{
                CPool::getInstance()->add($task);
-            }catch(){
+            }catch(CRejectException $e){
             }
         }
 
