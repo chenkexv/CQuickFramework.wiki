@@ -700,8 +700,9 @@ RabbitConfig示例
             }
         }
 
-        //销毁
-        CPool::destory();
+        //主动销毁 
+        //进程池会在当前程序集成结束后 自动销毁
+        CPool::getInstance()->destory();
 `
 
 
