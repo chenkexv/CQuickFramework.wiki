@@ -674,6 +674,36 @@ RabbitConfig示例
 
 `
 
+# CPool
+多进程池,用以并行执行函数
+* CPool是基于多进程的,依赖Redis实现进程间通信.
+* CPool默认会启动CPU核心*2的进程数,进程名为CQuickFramePool
+* CPool会自动维护进程,在意外结束后重启或释放以确保合适的总进程数
+* CPool的执行对象必须是一个实现CPoolRunable接口的对象
+
+`
+        class task implements CPoolRunable{
+            public funtion run(){
+                //执行耗时任务
+                CHttpResponse::sendHttpRequest("");
+            }
+        }
+
+        $task = new task("test");
+
+        //持续将任务加入到进程池中 由进程池并行执行任务
+        while(1){
+            try{
+               CPool::getInstance()->add($task);
+            }catch(){
+            }
+        }
+
+        //销毁
+        CPool::destory();
+`
+
+
 # CHttpPool
 HTTP发送线程池,此类仅在cli模式时被注册.CHttpPool是线程安全的,不论php为NTS或ZTS均可运行.
 * 所有添加进线程池的任务会放入一个链表之中,线程依次读取,当链表堆积时会触发拒绝策略.
