@@ -153,6 +153,7 @@ CConfig类用于在php代码中获取application/configs/下定义的配置文�
         //2种方式构造函数
         $s = new CString('我是中国人abc');
         $s = new CString();
+        $s = CString::getInstance()->setData("我的中国人");
         $s->setData('我是中国人abc');
         $s->getFirstChar();   //返回第一个中文的首字母
         $s->getFirstChar(true);  //返回整个字符串的首字母
