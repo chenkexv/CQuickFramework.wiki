@@ -678,10 +678,11 @@ RabbitConfig示例
 
 # CPool
 多进程池,用以并行执行函数
-* CPool是基于多进程的,依赖Redis实现进程间通信.
+* CPool是基于多进程的,使用管道或可选Redis作为进程间通信.
 * CPool默认会启动CPU核心*2的进程数,进程名为CQuickFramePool
 * CPool会自动维护进程,在意外结束后重启或释放以确保合适的总进程数
 * CPool的执行对象必须是一个实现CPoolRunable接口的对象
+
 
 `
 
