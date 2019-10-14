@@ -684,6 +684,7 @@ RabbitConfig示例
 * CPool的执行对象必须是一个实现CPoolRunable接口的对象
 
 `
+
         class task implements CPoolRunable{
             public funtion run(){
                 //执行耗时任务
