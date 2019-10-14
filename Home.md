@@ -706,6 +706,11 @@ RabbitConfig示例
         //主动销毁 
         //进程池会在当前程序集成结束后 自动销毁
         CPool::getInstance()->destory();
+
+        //此外 CPool同时也支持自由设定启动的进程数
+        CPool::getInstnace(32); //缺省参数时,默认为CPU核心*2
+        CPool::getInstnace(32);
+
 `
 
 
