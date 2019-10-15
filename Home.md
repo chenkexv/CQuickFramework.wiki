@@ -683,10 +683,10 @@ RabbitConfig示例
 * CPool会自动维护进程,在意外结束后重启或释放以确保合适的总进程数
 * CPool的执行对象必须是一个实现CPoolRunable接口的对象
 
-说明:进程同步即IPC,默认采用Unix pipe管道
-首次调用 CPool::getInstance(4,2)时,第个参数为2可指定使用Redis作为IPC的共享存储.
-使用pipe管道时,当异步函数执行耗时较久,会造成主进程阻塞,等待异步进程执行完毕.应用重启,管道的数据会丢失.
-使用Redis时,当异步函数执行耗时较久,主进程不会阻塞,消息会堆积在redis的list结构中.应用重启,依旧可以执行
+### 说明:进程同步即IPC,默认采用Unix pipe管道
+### 首次调用 CPool::getInstance(4,2)时,第个参数为2可指定使用Redis作为IPC的共享存储.
+### 使用pipe管道时,当异步函数执行耗时较久,会造成主进程阻塞,等待异步进程执行完毕.应用重启,管道的数据会丢失.
+### 使用Redis时,当异步函数执行耗时较久,主进程不会阻塞,消息会堆积在redis的list结构中.应用重启,依旧可以执行
 
 
 `
@@ -715,6 +715,7 @@ RabbitConfig示例
         //此外 CPool同时也支持自由设定启动的进程数
         CPool::getInstnace(32); //缺省参数时,默认为CPU核心*2
         CPool::getInstnace(32);
+        CPool::getInstance(32,2); //指定IPC介质为Redis,默认为管道
 
 `
 
